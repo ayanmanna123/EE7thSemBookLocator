@@ -30,7 +30,6 @@ export function App() {
     tocData,
     indexData,
     allSearchData,
-    kpiStats,
     allSubjectsDataMap,
   } = useSubjectData(SUBJECTS, activeSubjectId);
 
@@ -163,7 +162,6 @@ export function App() {
         subject={activeSubject}
         subjects={SUBJECTS}
         onSelectSubject={handleSubjectChange}
-        kpiStats={kpiStats}
         activeTab={activeTab}
         onChangeTab={setActiveTab}
         isDarkMode={isDarkMode}
