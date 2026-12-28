@@ -15,13 +15,13 @@ const STUDY_MATERIALS = [
   {
     id: "syllabus-sem7",
     title: "Semester VII Syllabus",
-    code: "MAKAUT // 24 PP.",
-    subtitle: "Official B.Tech Electrical Engineering curriculum covering all 7th semester core, professional, and open elective subjects.",
+    code: "MAKAUT // 10 PP.",
+    subtitle: "Filtered official B.Tech Electrical Engineering syllabus covering only your 5 selected subjects (Electric Drive, Computer Network, IoT, Power Generation Economics, and Principle of Management).",
     category: "Syllabus",
     url: "/sem7.pdf",
     downloadUrl: "/sem7.pdf",
     downloadName: "MAKAUT_EE_Sem7_Syllabus.pdf",
-    sizeLabel: "962 KB",
+    sizeLabel: "816 KB",
     accent: "#0ea5e9",
   },
   {

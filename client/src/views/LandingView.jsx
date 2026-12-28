@@ -183,7 +183,7 @@ const BLUEPRINT_PINS = [
     code: "ARCHIVE",
     title: "ORGANIZERS & 82 PYQS",
     detail:
-      "Open the 24-page MAKAUT syllabus, 6 Google Drive organizers, and 82 serially ordered PYQ papers (2007–2025) straight in Chrome.",
+      "Open the 10-page MAKAUT syllabus (5 subjects), 6 Google Drive organizers, and 82 serially ordered PYQ papers (2007–2025) straight in Chrome.",
     x: "71%",
     y: "66%",
   },
@@ -981,7 +981,7 @@ export function LandingView({ onNavigate, onSelectSubject }) {
             <ul className="space-y-2 text-[13px] font-medium">
               <li>
                 <button onClick={() => handleJump("materials")} className="hover:text-brand cursor-pointer">
-                  Syllabus PDF (24 pp.)
+                  Syllabus PDF (10 pp.)
                 </button>
               </li>
               <li>
