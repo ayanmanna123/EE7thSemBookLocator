@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { TopicCard } from "@/components/cards/TopicCard";
 import { pageMatchesNumber } from "@/lib/searchUtils";
-import { ChevronLeft, ChevronRight, Hash, Compass } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export function PageInspectorView({
   subject,
@@ -72,130 +72,143 @@ export function PageInspectorView({
 
   return (
     <div className="space-y-6">
-      {/* Inspector Controls Card */}
-      <div className="rounded-2xl border border-border/80 bg-card/85 p-5 shadow-sm space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
-          <div className="flex items-center gap-2">
-            <span className="flex size-9 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
-              <Hash className="size-5 shrink-0" />
-            </span>
-            <div>
-              <h3 className="text-base sm:text-lg font-bold text-foreground">
-                Textbook Page Inspector
-              </h3>
-              <p className="text-xs text-muted-foreground">
-                Examine any book page (1 to {totalPages}) with active chapter & all referenced topics
-              </p>
-            </div>
+      {/* Architectural Inspector Frame */}
+      <div className="relative border border-border bg-card">
+        {/* Corner crosshairs */}
+        <span aria-hidden="true" className="pointer-events-none absolute -top-[7px] -left-[5px] font-mono text-[13px] leading-none text-foreground/60">+</span>
+        <span aria-hidden="true" className="pointer-events-none absolute -top-[7px] -right-[5px] font-mono text-[13px] leading-none text-foreground/60">+</span>
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-[7px] -left-[5px] font-mono text-[13px] leading-none text-foreground/60">+</span>
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-[7px] -right-[5px] font-mono text-[13px] leading-none text-foreground/60">+</span>
+
+        {/* Meta Strip */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border px-4 sm:px-5 py-2.5 bg-background/60 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="bg-brand text-white px-1.5 py-0.5 font-bold">[03]</span>
+            <span>PAGE INSPECTOR // {subject?.bookTitle || subject?.name}</span>
+          </div>
+          <span>RANGE: 1–{totalPages}</span>
+        </div>
+
+        {/* Title + Flush Stepper Controls */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 border-b border-dashed border-border">
+          <div className="space-y-1">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-[-0.025em] leading-none text-foreground">
+              Page <span className="text-brand">{currentPage}</span> Inspector
+            </h2>
+            <p className="text-xs text-muted-foreground">
+              Inspect active chapter, section hierarchy, and every index topic referencing this page
+            </p>
           </div>
 
-          {/* Stepper Controls */}
-          <div className="flex items-center gap-2 self-start sm:self-auto">
+          <div className="inline-flex items-stretch border border-border self-start sm:self-auto">
             <button
+              type="button"
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage <= 1}
-              className="flex items-center gap-1 rounded-lg border border-border bg-secondary px-3 py-1.5 text-xs font-bold text-foreground hover:bg-secondary/80 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+              className="flex items-center gap-1 border-r border-border bg-background px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-wider text-foreground hover:bg-foreground hover:text-background disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
             >
-              <ChevronLeft className="size-4 shrink-0" />
-              <span>Prev</span>
+              <ChevronLeft className="size-3.5 shrink-0" />
+              <span>PREV</span>
             </button>
 
-            <div className="relative">
-              <input
-                type="number"
-                min="1"
-                max={totalPages}
-                value={currentPage}
-                onChange={(e) => handlePageChange(e.target.value)}
-                className="w-24 rounded-lg border-2 border-sky-400/50 bg-background py-1 px-2 text-center font-mono text-base font-extrabold text-sky-400 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20"
-              />
-            </div>
+            <input
+              type="number"
+              min="1"
+              max={totalPages}
+              aria-label="Page number"
+              value={currentPage}
+              onChange={(e) => handlePageChange(e.target.value)}
+              className="w-24 bg-card py-1.5 px-2 text-center font-mono text-base font-bold text-brand outline-none focus:bg-background"
+            />
 
             <button
+              type="button"
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage >= totalPages}
-              className="flex items-center gap-1 rounded-lg border border-border bg-secondary px-3 py-1.5 text-xs font-bold text-foreground hover:bg-secondary/80 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+              className="flex items-center gap-1 border-l border-border bg-background px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-wider text-foreground hover:bg-foreground hover:text-background disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
             >
-              <span>Next</span>
-              <ChevronRight className="size-4 shrink-0" />
+              <span>NEXT</span>
+              <ChevronRight className="size-3.5 shrink-0" />
             </button>
           </div>
         </div>
 
         {/* Range Slider */}
-        <div className="space-y-1.5">
-          <div className="flex justify-between text-[11px] font-mono text-muted-foreground">
-            <span>Page 1</span>
-            <span className="font-bold text-sky-400">Current: Page {currentPage}</span>
-            <span>Page {totalPages}</span>
+        <div className="px-5 sm:px-6 py-4 border-b border-border bg-background/40 space-y-2">
+          <div className="flex justify-between font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            <span>P.001</span>
+            <span className="font-bold text-brand">ACTIVE // P.{currentPage}</span>
+            <span>P.{totalPages}</span>
           </div>
           <input
             type="range"
             min="1"
             max={totalPages}
+            aria-label="Scrub page number"
             value={currentPage}
             onChange={(e) => handlePageChange(e.target.value)}
-            className="w-full accent-sky-500 cursor-pointer h-2 bg-secondary rounded-lg"
+            className="w-full accent-[#fa3600] cursor-pointer h-1.5 bg-border appearance-none"
           />
         </div>
 
-        {/* Current Location Hierarchy Banner */}
-        <div className="rounded-xl border border-sky-500/25 bg-gradient-to-r from-sky-500/10 via-indigo-500/5 to-transparent p-4 space-y-2">
-          <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
-            <Compass className="size-4 shrink-0" />
-            <span>Book Location for Page {currentPage}</span>
+        {/* Location Hierarchy Blueprint Box */}
+        <div className="p-5 sm:p-6 heron-graph-bg space-y-2.5">
+          <div className="font-mono text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
+            [LOCATION // P.{currentPage}]
           </div>
 
-          <div className="text-sm sm:text-base font-extrabold text-foreground">
+          <div className="font-heading text-base sm:text-xl font-bold uppercase tracking-[-0.02em] text-foreground leading-snug">
             {locationInfo.matchedPart
               ? `${locationInfo.matchedPart.id}: ${locationInfo.matchedPart.title}`
-              : "Front Matter"}
+              : "FRONT MATTER"}
             {locationInfo.matchedChap && (
               <>
-                <span className="text-muted-foreground mx-1.5">→</span>
-                <span className="text-sky-400">
+                <span className="font-mono text-disable mx-2">→</span>
+                <span className="text-brand">
                   {locationInfo.matchedChap.id}: {locationInfo.matchedChap.title}
                 </span>{" "}
-                <span className="text-xs font-normal font-mono text-muted-foreground">
-                  (pp. {locationInfo.matchedChap.start_page}–{locationInfo.matchedChap.end_page})
+                <span className="font-mono text-xs font-medium text-muted-foreground">
+                  (PP. {locationInfo.matchedChap.start_page}–{locationInfo.matchedChap.end_page})
                 </span>
               </>
             )}
           </div>
 
           {locationInfo.matchedSecs.length > 0 && (
-            <div className="text-xs font-semibold text-emerald-400 flex items-center gap-1 flex-wrap">
-              <span>Active Section(s):</span>
+            <div className="font-mono text-[11px] uppercase tracking-wide text-foreground/85 flex items-center gap-1.5 flex-wrap pt-1">
+              <span className="text-muted-foreground">SECTION:</span>
               {locationInfo.matchedSecs.map((s, idx) => (
-                <span key={s.id}>
-                  {s.id} {s.title} (starts p. {s.start_page})
-                  {idx < locationInfo.matchedSecs.length - 1 && " • "}
+                <span key={s.id} className="border border-border bg-card px-2 py-0.5">
+                  {s.id} {s.title} (P.{s.start_page})
+                  {idx < locationInfo.matchedSecs.length - 1 ? "" : ""}
                 </span>
               ))}
             </div>
           )}
 
           {locationInfo.matchedSubs.length > 0 && (
-            <div className="text-xs text-muted-foreground">
-              <span className="font-semibold text-foreground">Subsections starting on Page {currentPage}: </span>
-              {locationInfo.matchedSubs.map((s) => s.title).join(", ")}
+            <div className="text-xs text-muted-foreground pt-1">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-foreground mr-1.5">
+                SUBSECTIONS STARTING HERE:
+              </span>
+              {locationInfo.matchedSubs.map((s) => s.title).join(" • ")}
             </div>
           )}
         </div>
       </div>
 
-      {/* Topics on this Page Header */}
-      <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
+      {/* Results Status Strip */}
+      <div className="flex items-center justify-between border-y border-dashed border-border py-2.5 px-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
         <div>
-          Found <strong className="text-foreground">{topicsOnPage.length}</strong> Index Topic
-          {topicsOnPage.length === 1 ? "" : "s"} referencing{" "}
-          <strong className="text-sky-400">Page {currentPage}</strong>:
+          FOUND <strong className="text-foreground">{topicsOnPage.length}</strong> INDEX TOPIC
+          {topicsOnPage.length === 1 ? "" : "S"} ON{" "}
+          <strong className="text-brand">PAGE {currentPage}</strong>
         </div>
       </div>
 
-      {/* Topics Grid */}
+      {/* Topics List */}
       {topicsOnPage.length > 0 ? (
-        <div className="space-y-4">
+        <div className="space-y-3">
           {topicsOnPage.map((entry, idx) => (
             <TopicCard
               key={idx}
@@ -210,8 +223,13 @@ export function PageInspectorView({
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-border/80 bg-card/60 p-10 text-center text-xs text-muted-foreground">
-          No index topics directly reference Page {currentPage}. Try adjusting the slider or step buttons above.
+        <div className="border border-dashed border-border bg-card heron-graph-bg p-12 text-center space-y-2">
+          <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+            [00] // NO DIRECT REFERENCES
+          </div>
+          <p className="text-xs text-foreground/75">
+            No index topics directly reference Page {currentPage}. Use PREV / NEXT or the slider above.
+          </p>
         </div>
       )}
     </div>

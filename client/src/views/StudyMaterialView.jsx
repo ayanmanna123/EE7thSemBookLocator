@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FileText, BookOpen, ExternalLink, Download, History } from "lucide-react";
+import { FileText, BookOpen, ExternalLink, Download, ArrowRight } from "lucide-react";
 import { LowPolyPattern } from "@/components/common/LowPolyPattern";
 import {
   PYQ_FOLDER_URL,
@@ -15,7 +15,8 @@ const STUDY_MATERIALS = [
   {
     id: "syllabus-sem7",
     title: "Semester VII Syllabus",
-    subtitle: "MAKAUT B.Tech in Electrical Engineering (24 pages)",
+    code: "MAKAUT // 24 PP.",
+    subtitle: "Official B.Tech Electrical Engineering curriculum covering all 7th semester core, professional, and open elective subjects.",
     category: "Syllabus",
     url: "/sem7.pdf",
     downloadUrl: "/sem7.pdf",
@@ -26,8 +27,10 @@ const STUDY_MATERIALS = [
   {
     id: "org-electric-drive",
     title: "Electric Drive",
+    code: "PC-EE 701",
     subtitle: "EE 7th Semester Organizer • Google Drive",
     category: "Organizer",
+    isOther: false,
     url: getDriveViewUrl("1wIJT2OkS9N-7_IWhxM2l5aSft08AdjxS"),
     downloadUrl: getDriveDownloadUrl("1wIJT2OkS9N-7_IWhxM2l5aSft08AdjxS"),
     sizeLabel: "35.0 MB",
@@ -36,8 +39,10 @@ const STUDY_MATERIALS = [
   {
     id: "org-computer-network",
     title: "Computer Network",
+    code: "OE-EE 702C",
     subtitle: "EE 7th Semester Organizer • Google Drive",
     category: "Organizer",
+    isOther: false,
     url: getDriveViewUrl("1ivmS2z5qI0BHQ9SKW9ekutFCVqvh-6ex"),
     downloadUrl: getDriveDownloadUrl("1ivmS2z5qI0BHQ9SKW9ekutFCVqvh-6ex"),
     sizeLabel: "24.5 MB",
@@ -46,8 +51,10 @@ const STUDY_MATERIALS = [
   {
     id: "org-iot",
     title: "Internet of Things",
+    code: "OE-EE 701B",
     subtitle: "EE 7th Semester Organizer • Google Drive",
     category: "Organizer",
+    isOther: false,
     url: getDriveViewUrl("14wPywHvDG0JySQvxggZXYcwdplxIMMD3"),
     downloadUrl: getDriveDownloadUrl("14wPywHvDG0JySQvxggZXYcwdplxIMMD3"),
     sizeLabel: "30.0 MB",
@@ -56,6 +63,7 @@ const STUDY_MATERIALS = [
   {
     id: "org-power-generation-economy",
     title: "Power Generation Economy",
+    code: "PE-EE 701C",
     subtitle: "EE 7th Semester Organizer • Google Drive",
     category: "Organizer",
     isOther: false,
@@ -67,6 +75,7 @@ const STUDY_MATERIALS = [
   {
     id: "org-principal-of-management",
     title: "Principal of Management",
+    code: "HM-EE 701",
     subtitle: "EE 7th Semester Organizer • Google Drive",
     category: "Organizer",
     isOther: false,
@@ -78,6 +87,7 @@ const STUDY_MATERIALS = [
   {
     id: "org-ai",
     title: "Artificial Intelligence",
+    code: "OE-EE 701A",
     subtitle: "Other Subject / Elective Organizer • Google Drive",
     category: "Organizer",
     isOther: true,
@@ -88,86 +98,218 @@ const STUDY_MATERIALS = [
   },
 ];
 
-function MaterialCard({ item }) {
-  const Icon = item.category === "Syllabus" ? FileText : BookOpen;
-
+function SectionHeader({ index, title, meta, linkHref, linkLabel }) {
   return (
-    <div className="group relative flex flex-col justify-between rounded-2xl border border-border/80 bg-card/95 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400/60 hover:shadow-md overflow-hidden">
+    <div className="flex items-center gap-3 pb-2 border-b border-border">
+      <span className="bg-brand text-white px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider shrink-0">
+        {index}
+      </span>
+      <h2 className="font-mono text-[11px] sm:text-xs font-medium uppercase tracking-widest text-foreground shrink-0">
+        {title}
+      </h2>
+      {meta && (
+        <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-wider text-disable shrink-0">
+          // {meta}
+        </span>
+      )}
+      <div className="flex-1 h-px border-t border-dashed border-border" />
+      {linkHref && (
+        <a
+          href={linkHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-brand hover:underline shrink-0"
+        >
+          <span>{linkLabel}</span>
+          <ExternalLink className="size-3 shrink-0" />
+        </a>
+      )}
+    </div>
+  );
+}
+
+function FeaturedSyllabusCard({ item }) {
+  return (
+    <article className="group relative border border-border bg-card hover:border-foreground transition-colors overflow-hidden">
+      {/* Corner crosshairs */}
+      <span aria-hidden="true" className="pointer-events-none absolute -top-[7px] -left-[5px] z-20 font-mono text-[13px] leading-none text-foreground/60">+</span>
+      <span aria-hidden="true" className="pointer-events-none absolute -top-[7px] -right-[5px] z-20 font-mono text-[13px] leading-none text-foreground/60">+</span>
+
+      <div className="grid grid-cols-1 md:grid-cols-12">
+        {/* Left: Sharp Low-Poly Geometric Art */}
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${item.title} PDF in Chrome`}
+          className="md:col-span-4 relative min-h-[150px] overflow-hidden border-b md:border-b-0 md:border-r border-border block"
+        >
+          <LowPolyPattern
+            seed={item.id}
+            cols={6}
+            rows={4}
+            className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:scale-105"
+          />
+          <div className="relative z-10 flex h-full flex-col justify-between p-4">
+            <div className="flex items-start justify-between gap-2">
+              <span className="flex size-10 items-center justify-center border border-foreground/20 bg-white/90 text-foreground">
+                <FileText className="size-5" />
+              </span>
+              <span className="border border-foreground/20 bg-white/90 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-900">
+                {item.sizeLabel}
+              </span>
+            </div>
+            <span className="self-start bg-foreground text-background px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider">
+              LOCAL PDF
+            </span>
+          </div>
+        </a>
+
+        {/* Right: Details + Flush Split Action Row */}
+        <div className="md:col-span-8 flex flex-col justify-between">
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 p-5 sm:p-6 space-y-3 block"
+          >
+            <div className="flex items-center gap-2 flex-wrap font-mono text-[10px] uppercase tracking-widest">
+              <span className="border border-border bg-secondary px-2 py-0.5 text-foreground">
+                {item.code}
+              </span>
+              <span className="text-muted-foreground">
+                PC-EE 701 • PE-EE 701C • OE-EE 701B • OE-EE 702C • HM-EE 701
+              </span>
+            </div>
+            <h3 className="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-[-0.025em] leading-tight text-foreground group-hover:text-brand transition-colors">
+              {item.title}
+            </h3>
+            <p className="text-xs sm:text-[13px] leading-[1.5] text-foreground/75 max-w-2xl">
+              {item.subtitle}
+            </p>
+          </a>
+
+          {/* Flush Action Bar */}
+          <div className="grid grid-cols-2 sm:flex border-t border-border">
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/btn flex-1 flex items-center justify-between px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-wider text-white bg-brand hover:bg-[#d92f00] transition-colors"
+            >
+              <span>OPEN IN CHROME</span>
+              <ArrowRight className="size-3.5 transition-transform group-hover/btn:translate-x-1" />
+            </a>
+            <a
+              href={item.downloadUrl}
+              download={item.downloadName}
+              className="flex items-center justify-center gap-2 border-l border-border bg-background px-6 py-3 font-mono text-[11px] font-medium uppercase tracking-wider text-foreground heron-btn-fill"
+            >
+              <Download className="size-3.5 shrink-0" />
+              <span>DOWNLOAD</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function OrganizerCard({ item, indexLabel }) {
+  return (
+    <article className="group relative flex flex-col justify-between border border-border bg-card hover:border-foreground transition-colors overflow-hidden">
+      {/* Hover Corner Crosshairs */}
+      <span aria-hidden="true" className="pointer-events-none absolute top-1.5 left-1.5 z-20 font-mono text-[11px] leading-none text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow">+</span>
+      <span aria-hidden="true" className="pointer-events-none absolute top-1.5 right-1.5 z-20 font-mono text-[11px] leading-none text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow">+</span>
+
       <a
         href={item.url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Open ${item.title} PDF in new tab`}
-        className="flex-1 flex flex-col outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+        aria-label={`Open ${item.title} PDF in Chrome`}
+        className="flex-1 flex flex-col outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
-        {/* Low-Poly Geometric Header Art */}
-        <div className="relative h-28 w-full overflow-hidden">
+        {/* Sharp Low-Poly Geometric Header Band */}
+        <div className="relative h-28 w-full overflow-hidden border-b border-border">
           <LowPolyPattern
             seed={item.id}
             cols={6}
             rows={3}
             className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+          <div className="relative z-10 flex h-full flex-col justify-between p-3.5">
+            <div className="flex items-start justify-between gap-2">
+              <span className="flex size-9 shrink-0 items-center justify-center border border-foreground/20 bg-white/90 text-foreground">
+                <BookOpen className="size-4" style={{ color: item.accent }} />
+              </span>
+              <span className="border border-foreground/20 bg-white/90 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-900">
+                {item.sizeLabel}
+              </span>
+            </div>
 
-          <div className="relative z-10 flex h-full items-start justify-between p-3.5">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/85 dark:bg-slate-950/75 backdrop-blur-md border border-white/60 dark:border-white/15 shadow-sm transition-transform duration-200 group-hover:scale-105">
-              <Icon className="size-5 shrink-0" style={{ color: item.accent }} />
-            </span>
-
-            <span className="rounded-md bg-white/85 dark:bg-slate-950/75 backdrop-blur-md border border-white/60 dark:border-white/15 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-800 dark:text-slate-100 shadow-sm">
-              {item.sizeLabel}
-            </span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="bg-foreground/90 text-background px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider">
+                {item.code}
+              </span>
+              <span className="bg-white/85 text-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold">
+                {indexLabel}
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Text Content */}
-        <div className="p-4 pb-2 space-y-1">
-          <h3 className="text-base font-extrabold text-foreground leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
-            {item.title}
-          </h3>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            {item.subtitle}
+        {/* Text Area */}
+        <div className="p-4 space-y-1.5">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="font-heading text-lg font-bold uppercase tracking-[-0.02em] leading-snug text-foreground group-hover:text-brand transition-colors">
+              {item.title}
+            </h3>
+            {item.isOther && (
+              <span className="border border-brand text-brand px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider">
+                OTHER
+              </span>
+            )}
+          </div>
+          <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            {item.isOther ? "ELECTIVE ORGANIZER // G-DRIVE" : "ORGANIZER PDF // G-DRIVE"}
           </p>
         </div>
       </a>
 
-      <div className="mx-4 mb-4 mt-2 pt-3 border-t border-border/60 flex items-center justify-between gap-2">
+      {/* Flush Architectural Action Footer */}
+      <div className="flex items-stretch border-t border-border bg-background/60">
         <a
           href={item.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline"
+          className="group/open flex-1 flex items-center justify-between px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-wider text-foreground heron-btn-fill"
         >
-          <ExternalLink className="size-3.5 shrink-0" />
-          <span>Open PDF</span>
+          <span>OPEN PDF</span>
+          <ArrowRight className="size-3.5 transition-transform group-hover/open:translate-x-0.5" />
         </a>
-
         <a
           href={item.downloadUrl}
-          {...(item.downloadName
-            ? { download: item.downloadName }
-            : { target: "_blank", rel: "noopener noreferrer" })}
+          target="_blank"
+          rel="noopener noreferrer"
           title={`Download ${item.title} (${item.sizeLabel})`}
           aria-label={`Download ${item.title} PDF`}
-          className="inline-flex items-center gap-1 rounded-lg border border-border/80 bg-secondary/70 hover:bg-secondary px-2.5 py-1 text-[11px] font-bold text-foreground transition-colors"
+          className="flex w-12 shrink-0 items-center justify-center border-l border-dashed border-border text-foreground hover:bg-brand hover:text-white hover:border-brand transition-colors"
         >
-          <Download className="size-3.5 shrink-0" />
-          <span>Download</span>
+          <Download className="size-3.5" />
         </a>
       </div>
-    </div>
+    </article>
   );
 }
 
-function PyqSubjectCard({ sub }) {
+function PyqSubjectCard({ sub, indexLabel }) {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 shadow-sm">
+    <article className="relative overflow-hidden border border-border bg-card">
       {/* Low-Poly Geometric Top Strip */}
-      <div className="relative h-2.5 w-full overflow-hidden">
+      <div className="relative h-2.5 w-full overflow-hidden border-b border-border">
         <LowPolyPattern
           seed={sub.id}
-          cols={10}
+          cols={12}
           rows={1}
           className="h-full w-full"
         />
@@ -176,7 +318,7 @@ function PyqSubjectCard({ sub }) {
       {/* Subtle Low-Poly Corner Wash */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 h-28 w-52 opacity-20 dark:opacity-15"
+        className="pointer-events-none absolute top-2.5 right-0 h-24 w-56 opacity-20 dark:opacity-15"
         style={{
           maskImage: "linear-gradient(to left, black, transparent)",
           WebkitMaskImage: "linear-gradient(to left, black, transparent)",
@@ -185,31 +327,33 @@ function PyqSubjectCard({ sub }) {
         <LowPolyPattern seed={sub.id} cols={5} rows={2} className="h-full w-full" />
       </div>
 
-      <div className="relative z-10 p-4 sm:p-5 space-y-3.5">
+      <div className="relative z-10 p-4 sm:p-5 space-y-4">
+        {/* Card Header */}
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span
-              className="size-2.5 rounded-full shrink-0"
-              style={{ backgroundColor: sub.accent }}
-            />
-            <h3 className="text-sm sm:text-base font-extrabold text-foreground">
+          <div className="flex items-center gap-2.5 flex-wrap min-w-0">
+            <span className="font-mono text-[11px] text-disable shrink-0">
+              {indexLabel}
+            </span>
+            <h3 className="font-heading text-base sm:text-lg font-bold uppercase tracking-[-0.02em] text-foreground">
               {sub.name}
             </h3>
-            <span className="rounded-md border border-border/70 bg-secondary/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-muted-foreground">
+            <span className="border border-border bg-secondary px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-foreground">
               {sub.code}
             </span>
             {sub.isOther && (
-              <span className="rounded-md border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
-                Other Subject
+              <span className="border border-brand bg-brand/5 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-brand">
+                OTHER SUBJECT
               </span>
             )}
           </div>
-          <span className="rounded-md bg-card/80 backdrop-blur-xs border border-border/60 px-2 py-0.5 text-[11px] font-bold text-muted-foreground">
-            {sub.papers.length} {sub.papers.length === 1 ? "Paper" : "Papers"}
+
+          <span className="border border-border bg-background/90 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground shrink-0">
+            {sub.papers.length} {sub.papers.length === 1 ? "PAPER" : "PAPERS"}
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
+        {/* Flush CAD Hairline Year Matrix */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-px bg-border border border-border">
           {sub.papers.map((paper, idx) => (
             <a
               key={paper.id}
@@ -218,23 +362,23 @@ function PyqSubjectCard({ sub }) {
               rel="noopener noreferrer"
               title={`Open ${sub.name} ${paper.year} (${paper.label}) in Chrome`}
               aria-label={`Open ${sub.name} ${paper.year} PYQ (${paper.label})`}
-              className="group flex flex-col justify-between gap-1 rounded-xl border border-border/75 bg-background/80 hover:bg-sky-500/10 hover:border-sky-400/60 px-3 py-2.5 transition-all hover:-translate-y-0.5"
+              className="group flex flex-col justify-between gap-1.5 bg-background px-3 py-2.5 transition-colors hover:bg-foreground hover:text-background"
             >
               <div className="flex items-center justify-between gap-1">
-                <span className="font-mono text-sm font-extrabold text-foreground group-hover:text-sky-600 dark:group-hover:text-sky-400">
+                <span className="font-mono text-sm font-bold text-foreground group-hover:text-brand transition-colors">
                   {paper.year}
                 </span>
-                <ExternalLink className="size-3 text-muted-foreground/60 group-hover:text-sky-500 shrink-0" />
+                <ExternalLink className="size-3 text-disable group-hover:text-background/80 shrink-0" />
               </div>
-              <div className="flex items-center justify-between gap-1 text-[10px] font-mono text-muted-foreground">
+              <div className="flex items-center justify-between gap-1 font-mono text-[10px] uppercase text-muted-foreground group-hover:text-background/70">
                 <span className="truncate">{paper.label}</span>
-                <span className="shrink-0 opacity-60">#{idx + 1}</span>
+                <span className="shrink-0 opacity-70">#{String(idx + 1).padStart(2, "0")}</span>
               </div>
             </a>
           ))}
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -261,95 +405,96 @@ export function StudyMaterialView() {
       : PYQ_SUBJECTS.filter((s) => s.isOther && s.id === selectedPyqSubject);
 
   return (
-    <div className="space-y-8">
-      {/* Syllabus Section */}
-      <section className="space-y-3">
-        <div className="flex items-center gap-2 px-1">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
-            Syllabus ({syllabusItems.length})
-          </span>
-          <div className="flex-1 h-px bg-border/60" />
-        </div>
+    <div className="space-y-10">
+      {/* ================================================================
+       * [01] SYLLABUS
+       * ================================================================ */}
+      <section className="space-y-4">
+        <SectionHeader
+          index="[01]"
+          title="SYLLABUS"
+          meta="MAKAUT B.TECH EE SEM-VII"
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="space-y-4">
           {syllabusItems.map((item) => (
-            <MaterialCard key={item.id} item={item} />
+            <FeaturedSyllabusCard key={item.id} item={item} />
           ))}
         </div>
       </section>
 
-      {/* Organizers Section (5 Main Subjects on Top, Other Subjects Below) */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-2 px-1">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
-            Organizers — 5 Subjects ({mainOrganizers.length})
-          </span>
-          <div className="flex-1 h-px bg-border/60" />
-          <a
-            href={DRIVE_FOLDER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline shrink-0"
-          >
-            <ExternalLink className="size-3 shrink-0" />
-            <span>Open Drive Folder</span>
-          </a>
-        </div>
+      {/* ================================================================
+       * [02] ORGANIZERS (5 Main Subjects on Top, Other Subjects Below)
+       * ================================================================ */}
+      <section className="space-y-5">
+        <SectionHeader
+          index="[02]"
+          title={`ORGANIZERS — 5 SUBJECTS (${mainOrganizers.length})`}
+          meta="GOOGLE DRIVE"
+          linkHref={DRIVE_FOLDER_URL}
+          linkLabel="DRIVE FOLDER"
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {mainOrganizers.map((item) => (
-            <MaterialCard key={item.id} item={item} />
+          {mainOrganizers.map((item, idx) => (
+            <OrganizerCard
+              key={item.id}
+              item={item}
+              indexLabel={`[${String(idx + 1).padStart(2, "0")}]`}
+            />
           ))}
         </div>
 
         {otherOrganizers.length > 0 && (
           <div className="space-y-3 pt-2">
-            <div className="flex items-center gap-2 px-1">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
-                Other Subject Organizers ({otherOrganizers.length})
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
+                OTHER SUBJECT ORGANIZERS ({otherOrganizers.length})
               </span>
-              <div className="flex-1 h-px bg-border/50" />
+              <div className="flex-1 border-t border-dashed border-border" />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {otherOrganizers.map((item) => (
-                <MaterialCard key={item.id} item={item} />
+              {otherOrganizers.map((item, idx) => (
+                <OrganizerCard
+                  key={item.id}
+                  item={item}
+                  indexLabel={`[${String(mainOrganizers.length + idx + 1).padStart(2, "0")}]`}
+                />
               ))}
             </div>
           </div>
         )}
       </section>
 
-      {/* PYQ Section (Serial Newest -> Oldest) */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-2 px-1">
-          <History className="size-3.5 text-sky-500 dark:text-sky-400 shrink-0" />
-          <span className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
-            Previous Year Questions ({totalPyqs})
-          </span>
-          <div className="flex-1 h-px bg-border/60" />
-          <a
-            href={PYQ_FOLDER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline shrink-0"
-          >
-            <ExternalLink className="size-3 shrink-0" />
-            <span>Open PYQ Folder</span>
-          </a>
-        </div>
+      {/* ================================================================
+       * [03] PREVIOUS YEAR QUESTIONS (82 PAPERS, SERIAL 2025 -> 2007)
+       * ================================================================ */}
+      <section className="space-y-5">
+        <SectionHeader
+          index="[03]"
+          title={`PREVIOUS YEAR QUESTIONS (${totalPyqs})`}
+          meta="2007–2025 SERIAL ARCHIVE"
+          linkHref={PYQ_FOLDER_URL}
+          linkLabel="PYQ FOLDER"
+        />
 
-        {/* Subject Filter Pills */}
-        <div className="flex items-center gap-1.5 flex-wrap">
+        {/* Hairline Filter Matrix */}
+        <div
+          role="group"
+          aria-label="Filter PYQs by subject"
+          className="flex flex-wrap border-t border-l border-border bg-card"
+        >
           <button
+            type="button"
             onClick={() => setSelectedPyqSubject("ALL")}
-            className={`rounded-lg px-2.5 py-1 text-xs font-bold border transition-all cursor-pointer ${
+            className={`border-r border-b border-border px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-wider transition-colors cursor-pointer ${
               selectedPyqSubject === "ALL"
-                ? "bg-gradient-to-r from-sky-500 to-indigo-600 text-white border-transparent shadow-xs"
-                : "bg-secondary/60 text-foreground border-border/70 hover:bg-secondary"
+                ? "bg-brand text-white"
+                : "text-foreground hover:bg-secondary"
             }`}
           >
-            All ({totalPyqs})
+            ALL [{totalPyqs}]
           </button>
 
           {PYQ_SUBJECTS.map((sub) => {
@@ -357,49 +502,56 @@ export function StudyMaterialView() {
             return (
               <button
                 key={sub.id}
+                type="button"
                 onClick={() => setSelectedPyqSubject(sub.id)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold border transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2 border-r border-b border-border px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-wide transition-colors cursor-pointer ${
                   isActive
-                    ? "bg-gradient-to-r from-sky-500 to-indigo-600 text-white border-transparent shadow-xs"
-                    : "bg-secondary/60 text-foreground border-border/70 hover:bg-secondary"
+                    ? "bg-foreground text-background"
+                    : sub.isOther
+                    ? "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                    : "text-foreground hover:bg-secondary"
                 }`}
               >
                 <span
-                  className="size-2 rounded-full shrink-0"
-                  style={{ backgroundColor: isActive ? "#ffffff" : sub.accent }}
+                  className="size-1.5 shrink-0"
+                  style={{ backgroundColor: isActive ? "#fa3600" : sub.accent }}
                 />
                 <span>{sub.name}</span>
-                <span
-                  className={`font-mono text-[10px] ${
-                    isActive ? "text-white/85" : "text-muted-foreground"
-                  }`}
-                >
-                  {sub.papers.length}
+                <span className={isActive ? "text-background/70 text-[10px]" : "text-disable text-[10px]"}>
+                  [{sub.papers.length}]
                 </span>
               </button>
             );
           })}
         </div>
 
-        {/* Serial Subject Cards (5 Main Subjects First, Other Subjects Below) */}
+        {/* Serial Subject Cards (5 Main First, Other Subjects Below) */}
         <div className="space-y-4">
-          {visibleMainPyqs.map((sub) => (
-            <PyqSubjectCard key={sub.id} sub={sub} />
+          {visibleMainPyqs.map((sub, idx) => (
+            <PyqSubjectCard
+              key={sub.id}
+              sub={sub}
+              indexLabel={`[${String(idx + 1).padStart(2, "0")}]`}
+            />
           ))}
 
           {visibleOtherPyqs.length > 0 && (
-            <div className="space-y-3 pt-2">
+            <div className="space-y-4 pt-3">
               {selectedPyqSubject === "ALL" && (
-                <div className="flex items-center gap-2 px-1">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
-                    Other Subjects ({visibleOtherPyqs.length})
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
+                    OTHER SUBJECTS &amp; ELECTIVES ({visibleOtherPyqs.length})
                   </span>
-                  <div className="flex-1 h-px bg-border/50" />
+                  <div className="flex-1 border-t border-dashed border-border" />
                 </div>
               )}
 
-              {visibleOtherPyqs.map((sub) => (
-                <PyqSubjectCard key={sub.id} sub={sub} />
+              {visibleOtherPyqs.map((sub, idx) => (
+                <PyqSubjectCard
+                  key={sub.id}
+                  sub={sub}
+                  indexLabel={`[${String(5 + idx + 1).padStart(2, "0")}]`}
+                />
               ))}
             </div>
           )}

@@ -6,15 +6,12 @@ import {
   Code,
   FileText,
   GraduationCap,
-  Sparkles,
   Key,
   RotateCcw,
-  BookMarked,
-  CheckCircle2,
-  Bookmark,
   Trash2,
-  Clock,
-  History as HistoryIcon,
+  ArrowRight,
+  ExternalLink,
+  Hexagon,
 } from "lucide-react";
 import {
   askGeminiTextbookLocator,
@@ -40,82 +37,42 @@ function ExternalResourceGrid({ topic, subject }) {
         ietf: `https://www.google.com/search?q=${encodeURIComponent(`site:datatracker.ietf.org ${cleanTopic}`)}`,
       };
 
-  const standardsLabel =
-    subject?.id?.includes("drive") ? "NPTEL / Video Lectures" : "IETF / RFC Standards";
+  const standardsLabel = subject?.id?.includes("drive")
+    ? "NPTEL / Video Lectures"
+    : "IETF / RFC Standards";
+
+  const resources = [
+    { label: "Google Search", href: searchUrls.google, Icon: Search },
+    { label: "Wikipedia", href: searchUrls.wikipedia, Icon: BookOpen },
+    { label: "YouTube Lectures", href: searchUrls.youtube, Icon: Video },
+    { label: "GeeksforGeeks", href: searchUrls.gfg, Icon: Code },
+    { label: standardsLabel, href: searchUrls.ietf, Icon: FileText },
+    { label: "Google Scholar", href: searchUrls.scholar, Icon: GraduationCap },
+  ];
 
   return (
-    <div className="space-y-2 pt-1">
-      <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-        <Sparkles className="size-3.5 text-sky-400" />
-        <span>Quick Web & Video Learning Options:</span>
+    <div className="space-y-2">
+      <div className="font-mono text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
+        [WEB &amp; VIDEO LEARNING OPTIONS]
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-        <a
-          href={searchUrls.google}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Search ${cleanTopic} on Google Search`}
-          className="flex items-center gap-2.5 rounded-xl border border-border/80 bg-secondary/50 dark:bg-card/70 px-4 py-2.5 text-xs sm:text-sm font-semibold text-foreground hover:border-sky-400 hover:bg-sky-500/10 transition-all hover:-translate-y-0.5 shadow-2xs"
-        >
-          <Search className="size-4.5 shrink-0 text-sky-500" />
-          <span>Google Search</span>
-        </a>
-
-        <a
-          href={searchUrls.wikipedia}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Search ${cleanTopic} on Wikipedia`}
-          className="flex items-center gap-2.5 rounded-xl border border-border/80 bg-secondary/50 dark:bg-card/70 px-4 py-2.5 text-xs sm:text-sm font-semibold text-foreground hover:border-sky-400 hover:bg-sky-500/10 transition-all hover:-translate-y-0.5 shadow-2xs"
-        >
-          <BookOpen className="size-4.5 shrink-0 text-emerald-500" />
-          <span>Wikipedia</span>
-        </a>
-
-        <a
-          href={searchUrls.youtube}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Search ${cleanTopic} on YouTube Lectures`}
-          className="flex items-center gap-2.5 rounded-xl border border-border/80 bg-secondary/50 dark:bg-card/70 px-4 py-2.5 text-xs sm:text-sm font-semibold text-foreground hover:border-sky-400 hover:bg-sky-500/10 transition-all hover:-translate-y-0.5 shadow-2xs"
-        >
-          <Video className="size-4.5 shrink-0 text-rose-500" />
-          <span>YouTube Lectures</span>
-        </a>
-
-        <a
-          href={searchUrls.gfg}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Search ${cleanTopic} on GeeksforGeeks`}
-          className="flex items-center gap-2.5 rounded-xl border border-border/80 bg-secondary/50 dark:bg-card/70 px-4 py-2.5 text-xs sm:text-sm font-semibold text-foreground hover:border-sky-400 hover:bg-sky-500/10 transition-all hover:-translate-y-0.5 shadow-2xs"
-        >
-          <Code className="size-4.5 shrink-0 text-amber-500" />
-          <span>GeeksforGeeks</span>
-        </a>
-
-        <a
-          href={searchUrls.ietf}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Search ${cleanTopic} on ${standardsLabel}`}
-          className="flex items-center gap-2.5 rounded-xl border border-border/80 bg-secondary/50 dark:bg-card/70 px-4 py-2.5 text-xs sm:text-sm font-semibold text-foreground hover:border-sky-400 hover:bg-sky-500/10 transition-all hover:-translate-y-0.5 shadow-2xs"
-        >
-          <FileText className="size-4.5 shrink-0 text-purple-500" />
-          <span>{standardsLabel}</span>
-        </a>
-
-        <a
-          href={searchUrls.scholar}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Search ${cleanTopic} on Google Scholar`}
-          className="flex items-center gap-2.5 rounded-xl border border-border/80 bg-secondary/50 dark:bg-card/70 px-4 py-2.5 text-xs sm:text-sm font-semibold text-foreground hover:border-sky-400 hover:bg-sky-500/10 transition-all hover:-translate-y-0.5 shadow-2xs"
-        >
-          <GraduationCap className="size-4.5 shrink-0 text-blue-500" />
-          <span>Google Scholar</span>
-        </a>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
+        {resources.map(({ label, href, Icon }) => (
+          <a
+            key={label}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Search ${cleanTopic} on ${label}`}
+            className="group flex items-center justify-between gap-2 bg-background px-4 py-2.5 text-xs font-medium text-foreground transition-colors hover:bg-foreground hover:text-background"
+          >
+            <span className="inline-flex items-center gap-2.5 min-w-0">
+              <Icon className="size-3.5 shrink-0 text-brand" />
+              <span className="truncate">{label}</span>
+            </span>
+            <ExternalLink className="size-3 text-disable group-hover:text-background/70 shrink-0" />
+          </a>
+        ))}
       </div>
     </div>
   );
@@ -172,63 +129,66 @@ export function AiLocatorView({
     }
   }, [history]);
 
-  const handleAsk = useCallback(async (promptToAsk) => {
-    const q = (promptToAsk || query).trim();
-    if (!q) return;
+  const handleAsk = useCallback(
+    async (promptToAsk) => {
+      const q = (promptToAsk || query).trim();
+      if (!q) return;
 
-    if (!hasGeminiApiKey()) {
-      setShowKeyModal(true);
-      return;
-    }
+      if (!hasGeminiApiKey()) {
+        setShowKeyModal(true);
+        return;
+      }
 
-    setLoading(true);
-    setError(null);
-    setAgentSteps([]);
-    setCurrentSearchingTopic(q);
+      setLoading(true);
+      setError(null);
+      setAgentSteps([]);
+      setCurrentSearchingTopic(q);
 
-    try {
-      const response = await askGeminiTextbookLocator(
-        q,
-        activeSubject,
-        allSearchData,
-        allSubjectsDataMap,
-        (stepInfo) => {
-          setAgentSteps((prev) => [...prev, stepInfo]);
-        }
-      );
-      const newEntry = {
-        id: Date.now(),
-        question: q,
-        subjectId: activeSubject?.id,
-        subjectTitle: activeSubject?.name || activeSubject?.title,
-        timestamp: new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-        date: new Date().toLocaleDateString([], {
-          month: "short",
-          day: "numeric",
-        }),
-        data: response,
-      };
+      try {
+        const response = await askGeminiTextbookLocator(
+          q,
+          activeSubject,
+          allSearchData,
+          allSubjectsDataMap,
+          (stepInfo) => {
+            setAgentSteps((prev) => [...prev, stepInfo]);
+          }
+        );
+        const newEntry = {
+          id: Date.now(),
+          question: q,
+          subjectId: activeSubject?.id,
+          subjectTitle: activeSubject?.name || activeSubject?.title,
+          timestamp: new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+          date: new Date().toLocaleDateString([], {
+            month: "short",
+            day: "numeric",
+          }),
+          data: response,
+        };
 
-      setHistory((prev) => [
-        newEntry,
-        ...prev.filter(
-          (item) => item.question.trim().toLowerCase() !== q.toLowerCase()
-        ),
-      ]);
-      setQuery("");
-      setTimeout(() => {
-        resultsEndRef.current?.scrollIntoView({ behavior: "smooth" });
-      }, 100);
-    } catch (err) {
-      console.error("Gemini Error:", err);
-      setError(err.message || "Failed to communicate with Gemini API");
-    } finally {
-      setLoading(false);
-    }
-  }, [query, activeSubject, allSearchData, allSubjectsDataMap]);
+        setHistory((prev) => [
+          newEntry,
+          ...prev.filter(
+            (item) => item.question.trim().toLowerCase() !== q.toLowerCase()
+          ),
+        ]);
+        setQuery("");
+        setTimeout(() => {
+          resultsEndRef.current?.scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      } catch (err) {
+        console.error("Gemini Error:", err);
+        setError(err.message || "Failed to communicate with Gemini API");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [query, activeSubject, allSearchData, allSubjectsDataMap]
+  );
 
   // Auto-run if initialQuery passed from search view
   useEffect(() => {
@@ -248,7 +208,11 @@ export function AiLocatorView({
   };
 
   const handleClearHistory = () => {
-    if (window.confirm("Are you sure you want to clear all stored queries from local storage?")) {
+    if (
+      window.confirm(
+        "Are you sure you want to clear all stored queries from local storage?"
+      )
+    ) {
       setHistory([]);
       try {
         localStorage.removeItem(AI_HISTORY_STORAGE_KEY);
@@ -262,85 +226,93 @@ export function AiLocatorView({
     setHistory((prev) => prev.filter((item) => item.id !== idToDelete));
   };
 
+  const connected = hasGeminiApiKey();
+
   return (
-    <div className="space-y-6 max-w-4xl mx-auto">
-      {/* Hero AI Command Deck */}
-      <div className="relative overflow-hidden rounded-2xl border border-sky-500/30 bg-gradient-to-br from-card via-sky-500/5 to-indigo-500/10 p-5 sm:p-7 shadow-lg backdrop-blur-md">
-        <div className="relative z-10 space-y-4">
-          <div className="space-y-3 border-b border-border/50 pb-4">
-            {/* Row 1: Title & API Key Status */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="relative flex size-12 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-md shadow-sky-500/20 border border-border overflow-hidden">
-                  <img
-                    src="/logo.svg"
-                    alt="EE Book Locator Logo"
-                    className="size-full object-contain"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <h2 className="text-lg sm:text-xl font-black tracking-tight text-foreground leading-tight">
-                    Textbook Page & Chapter Pinpointer
-                  </h2>
-                  {activeSubject && (
-                    <p className="text-xs text-muted-foreground font-medium pt-0.5 truncate">
-                      Focused on:{" "}
-                      <span className="text-sky-500 dark:text-sky-400 font-bold">
-                        {activeSubject.name}
-                      </span>{" "}
-                      <span className="text-muted-foreground/75 font-mono">
-                        ({activeSubject.bookTitle})
-                      </span>
-                    </p>
-                  )}
-                </div>
-              </div>
+    <div className="space-y-6 max-w-5xl mx-auto">
+      {/* ================================================================
+       * [04] AI COMMAND FRAME (Heron CAD Drafting Blueprint)
+       * ================================================================ */}
+      <div className="relative border border-border bg-card">
+        {/* Corner crosshairs */}
+        <span aria-hidden="true" className="pointer-events-none absolute -top-[7px] -left-[5px] font-mono text-[13px] leading-none text-foreground/60">+</span>
+        <span aria-hidden="true" className="pointer-events-none absolute -top-[7px] -right-[5px] font-mono text-[13px] leading-none text-foreground/60">+</span>
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-[7px] -left-[5px] font-mono text-[13px] leading-none text-foreground/60">+</span>
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-[7px] -right-[5px] font-mono text-[13px] leading-none text-foreground/60">+</span>
 
-              {/* API Key Status / Setting */}
-              <button
-                onClick={() => {
-                  setTempKey(apiKey);
-                  setShowKeyModal(true);
-                }}
-                className="self-start sm:self-auto shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg border border-border bg-background/80 px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-secondary transition-colors cursor-pointer"
-              >
-                <Key className="size-3.5 text-amber-400 shrink-0" />
-                <span>{hasGeminiApiKey() ? "API Connected" : "Set API Key"}</span>
-                <span
-                  className={`size-2 rounded-full shrink-0 ${
-                    hasGeminiApiKey() ? "bg-emerald-500" : "bg-destructive animate-ping"
-                  }`}
-                />
-              </button>
-            </div>
+        {/* Meta Strip */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border px-4 sm:px-5 py-2.5 bg-background/60 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="bg-brand text-white px-1.5 py-0.5 font-bold">[04]</span>
+            <span>AI BOOK LOCATOR // TOOL-AUGMENTED INDEX SEARCH</span>
+          </div>
+          <span>MAX 5 ITERATIONS</span>
+        </div>
 
-            {/* Row 2: Quick Subject Switcher */}
-            {subjects && subjects.length > 1 && (
-              <div className="flex items-center gap-1.5 flex-wrap p-1 rounded-xl bg-background/70 border border-border/80 w-fit max-w-full">
-                {subjects.map((sub) => {
-                  const isSelected = activeSubject?.id === sub.id;
-                  return (
-                    <button
-                      key={sub.id}
-                      onClick={() => onSwitchSubject?.(sub.id)}
-                      className={`rounded-lg px-3 py-1 text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-                        isSelected
-                          ? "bg-sky-500 text-white shadow-xs"
-                          : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
-                      }`}
-                      title={sub.name}
-                    >
-                      {sub.shortName || sub.name}
-                    </button>
-                  );
-                })}
-              </div>
+        {/* Title Row + API Key Cell */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 border-b border-dashed border-border heron-graph-bg">
+          <div className="space-y-1 min-w-0">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-[-0.025em] leading-[1.02] text-foreground">
+              Textbook Page &amp; Chapter Pinpointer
+            </h2>
+            {activeSubject && (
+              <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground truncate">
+                FOCUSED ON:{" "}
+                <strong className="text-brand">{activeSubject.name}</strong>{" "}
+                ({activeSubject.bookTitle})
+              </p>
             )}
           </div>
 
-          {/* AI Search & Prompt Input */}
-          <div className="relative flex items-center">
-            <Search className="absolute left-4 size-5 text-muted-foreground pointer-events-none" />
+          <button
+            type="button"
+            onClick={() => {
+              setTempKey(apiKey);
+              setShowKeyModal(true);
+            }}
+            className="self-start sm:self-auto shrink-0 whitespace-nowrap inline-flex items-center gap-2 border border-border bg-background px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-wider text-foreground hover:border-foreground transition-colors cursor-pointer"
+          >
+            <Key className="size-3.5 text-brand shrink-0" />
+            <span>{connected ? "API CONNECTED" : "SET API KEY"}</span>
+            <span
+              className={`size-2 shrink-0 ${
+                connected ? "bg-emerald-500" : "bg-brand animate-pulse"
+              }`}
+            />
+          </button>
+        </div>
+
+        {/* Subject Switcher Matrix */}
+        {subjects && subjects.length > 1 && (
+          <div className="flex items-stretch flex-wrap border-b border-border bg-background/60">
+            <span className="flex items-center px-4 py-2 border-r border-border font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+              TARGET
+            </span>
+            {subjects.map((sub) => {
+              const isSelected = activeSubject?.id === sub.id;
+              return (
+                <button
+                  key={sub.id}
+                  type="button"
+                  onClick={() => onSwitchSubject?.(sub.id)}
+                  title={sub.name}
+                  className={`border-r border-border px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer ${
+                    isSelected
+                      ? "bg-foreground text-background"
+                      : "text-foreground/80 hover:bg-secondary hover:text-foreground"
+                  }`}
+                >
+                  {sub.shortName || sub.name}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Flush Prompt Input Bar */}
+        <div className="flex flex-col sm:flex-row items-stretch border-b border-border">
+          <div className="relative flex flex-1 items-center">
+            <Search className="absolute left-4 size-4 text-foreground/60 pointer-events-none" />
             <input
               ref={inputRef}
               type="text"
@@ -352,137 +324,129 @@ export function AiLocatorView({
                   handleAsk();
                 }
               }}
-              placeholder={`Ask where any topic is in ${activeSubject?.name || "the textbook"}... e.g., 'Where is regenerative braking?'`}
-              className="w-full rounded-xl border-2 border-sky-500/40 bg-background/90 py-3.5 pl-12 pr-32 text-sm sm:text-base font-medium text-foreground placeholder:text-muted-foreground outline-none transition-all focus:border-sky-400 focus:ring-4 focus:ring-sky-500/20 shadow-inner"
+              placeholder={`Ask where any topic is in ${activeSubject?.name || "the textbook"}...`}
+              className="w-full bg-transparent py-4 pl-11 pr-4 text-sm sm:text-base font-medium text-foreground placeholder:text-disable outline-none focus:bg-background/60 transition-colors"
             />
-
-            <div className="absolute right-2.5 flex items-center gap-2">
-              <button
-                onClick={() => handleAsk()}
-                disabled={loading || !query.trim()}
-                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 px-4 py-2 text-xs font-extrabold text-white shadow-md hover:opacity-90 disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer hover:scale-102 active:scale-98"
-              >
-                {loading ? (
-                  <>
-                    <RotateCcw className="size-4 shrink-0 animate-spin" />
-                    <span>Finding...</span>
-                  </>
-                ) : (
-                  <span>Find Pages</span>
-                )}
-              </button>
-            </div>
           </div>
 
-          {/* Stored Queries in LocalStorage Quick Chips */}
-          {history.length > 0 && (
-            <div className="space-y-1.5 pt-1">
-              <div className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-                <HistoryIcon className="size-3.5 text-sky-400" />
-                <span>Recent Stored Queries ({history.length}):</span>
-              </div>
-              <div className="flex items-center gap-2 flex-wrap">
-                {history.slice(0, 6).map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => {
-                      setQuery(item.question);
-                    }}
-                    className="group inline-flex items-center gap-1.5 rounded-lg border border-sky-500/30 bg-sky-500/5 px-2.5 py-1 text-[11px] font-medium text-foreground hover:bg-sky-500/15 hover:border-sky-400 transition-colors cursor-pointer text-left"
-                    title="Click to fill into search box"
-                  >
-                    <span className="truncate max-w-[220px]">{item.question}</span>
-                    <span className="text-[10px] text-sky-400 font-bold opacity-0 group-hover:opacity-100 transition-opacity">
-                      ↑
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+          <button
+            type="button"
+            onClick={() => handleAsk()}
+            disabled={loading || !query.trim()}
+            className="group flex items-stretch justify-center sm:border-l border-t sm:border-t-0 border-brand bg-brand text-white font-mono text-[12px] font-medium uppercase tracking-wider hover:bg-[#d92f00] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer shrink-0"
+          >
+            <span className="flex items-center gap-2 px-6 py-3.5">
+              {loading ? (
+                <>
+                  <RotateCcw className="size-3.5 animate-spin" />
+                  <span>LOCATING...</span>
+                </>
+              ) : (
+                <span>FIND PAGES</span>
+              )}
+            </span>
+            {!loading && (
+              <span className="flex w-11 items-center justify-center border-l border-dashed border-white/50">
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            )}
+          </button>
         </div>
+
+        {/* Recent Stored Queries Strip */}
+        {history.length > 0 && (
+          <div className="flex items-center gap-2 flex-wrap px-4 sm:px-5 py-3 bg-background/40">
+            <span className="font-mono text-[10px] font-medium uppercase tracking-widest text-muted-foreground mr-1">
+              RECENT [{history.length}]:
+            </span>
+            {history.slice(0, 6).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setQuery(item.question)}
+                title="Click to fill into prompt box"
+                className="group inline-flex items-center gap-1 border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-foreground hover:border-brand hover:text-brand transition-colors cursor-pointer"
+              >
+                <span className="truncate max-w-[200px]">{item.question}</span>
+                <span className="text-[10px] opacity-0 group-hover:opacity-100">↑</span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Error Banner */}
       {error && (
-        <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-xs text-destructive space-y-2">
-          <div className="font-bold flex items-center gap-2">
-            <span>⚠️ Location Lookup Error</span>
+        <div className="border border-brand bg-brand/5 p-4 space-y-2">
+          <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand">
+            [ERROR] // LOCATION LOOKUP FAILED
           </div>
-          <p>{error}</p>
-          <div className="pt-1">
-            <button
-              onClick={() => setShowKeyModal(true)}
-              className="font-bold text-sky-400 underline cursor-pointer"
-            >
-              Check or update Gemini API key →
-            </button>
-          </div>
+          <p className="text-xs text-foreground/85">{error}</p>
+          <button
+            type="button"
+            onClick={() => setShowKeyModal(true)}
+            className="font-mono text-[11px] font-medium uppercase tracking-wider text-brand hover:underline cursor-pointer"
+          >
+            CHECK OR UPDATE GEMINI API KEY →
+          </button>
         </div>
       )}
 
-      {/* Live Agentic Search Timeline & Progress */}
+      {/* Live Agentic Search Timeline */}
       {loading && (
-        <div className="rounded-2xl border border-sky-500/40 bg-gradient-to-br from-card via-sky-500/5 to-indigo-500/10 p-5 sm:p-6 shadow-xl space-y-4 backdrop-blur-md">
-          {/* Header */}
-          <div className="border-b border-border/50 pb-3 flex items-center justify-between gap-3">
-            <span className="text-sm font-black tracking-tight text-foreground">
-              AI Agentic Search Active
+        <div className="border border-foreground bg-card overflow-hidden">
+          <div className="flex items-center justify-between gap-3 bg-foreground text-background px-4 sm:px-5 py-2.5 font-mono text-[11px] uppercase tracking-wider">
+            <span className="inline-flex items-center gap-2">
+              <span className="size-2 bg-brand animate-pulse" />
+              <span>AI AGENTIC SEARCH ACTIVE</span>
             </span>
             {currentSearchingTopic && (
-              <span className="text-xs font-semibold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-0.5 rounded-md truncate max-w-[250px]">
-                "{currentSearchingTopic}"
+              <span className="text-background/80 truncate max-w-[260px]">
+                &ldquo;{currentSearchingTopic}&rdquo;
               </span>
             )}
           </div>
 
-          {/* Quick Learning & Web Resource Options while searching */}
-          {currentSearchingTopic && (
-            <ExternalResourceGrid topic={currentSearchingTopic} subject={activeSubject} />
-          )}
+          <div className="p-5 space-y-5">
+            {currentSearchingTopic && (
+              <ExternalResourceGrid
+                topic={currentSearchingTopic}
+                subject={activeSubject}
+              />
+            )}
 
-          {/* Steps Stream */}
-          <div className="space-y-2">
-            {agentSteps.length === 0 ? (
-              <div className="flex items-center gap-2.5 text-xs text-muted-foreground p-3 rounded-xl bg-background/50 border border-border/60 animate-pulse">
-                <RotateCcw className="size-3.5 animate-spin text-sky-400 shrink-0" />
-                <span>AI analyzing question and formulating initial textbook search concepts...</span>
-              </div>
-            ) : (
-              agentSteps.map((s, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start gap-3 text-xs rounded-xl p-3 bg-card/80 border border-border/70 shadow-xs transition-all"
-                >
-                  <span className="text-base select-none mt-0.5">
-                    {s.type === "tool_call"
-                      ? "🔍"
-                      : s.type === "tool_result"
-                      ? "✅"
-                      : s.type === "tool_miss"
-                      ? "🔄"
-                      : s.type === "synthesizing"
-                      ? "✨"
-                      : s.type === "cache_hit"
-                      ? "⚡"
-                      : "🧠"}
-                  </span>
-                  <div className="flex-1 space-y-1">
+            <div className="space-y-2">
+              {agentSteps.length === 0 ? (
+                <div className="flex items-center gap-2.5 border border-dashed border-border bg-background p-3.5 font-mono text-xs text-muted-foreground">
+                  <RotateCcw className="size-3.5 animate-spin text-brand shrink-0" />
+                  <span>Analyzing question and formulating initial textbook keywords...</span>
+                </div>
+              ) : (
+                agentSteps.map((s, idx) => (
+                  <div
+                    key={idx}
+                    className="border border-border bg-background p-3 text-xs space-y-1.5"
+                  >
                     <div className="flex items-center gap-2 flex-wrap">
                       {s.step && (
-                        <span className="text-[10px] font-mono font-black uppercase px-2 py-0.5 rounded bg-sky-500/15 text-sky-400 border border-sky-500/30">
-                          Step {s.step}
+                        <span className="bg-brand text-white px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase">
+                          STEP {String(s.step).padStart(2, "0")}
                         </span>
                       )}
-                      <span className="font-semibold text-foreground">{s.text}</span>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                        {s.type?.replace("_", " ")}
+                      </span>
+                      <span className="font-medium text-foreground">{s.text}</span>
                     </div>
                     {s.matches && s.matches.length > 0 && (
                       <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                        <span className="text-[10px] font-bold text-muted-foreground uppercase">Matches:</span>
+                        <span className="font-mono text-[10px] uppercase text-muted-foreground">
+                          MATCHES:
+                        </span>
                         {s.matches.slice(0, 4).map((m, mIdx) => (
                           <span
                             key={mIdx}
-                            className="text-[10px] font-mono font-medium bg-secondary/80 text-foreground px-2 py-0.5 rounded-md border border-border/70"
+                            className="border border-border bg-secondary px-2 py-0.5 font-mono text-[10px] text-foreground"
                           >
                             {m}
                           </span>
@@ -490,30 +454,28 @@ export function AiLocatorView({
                       </div>
                     )}
                   </div>
-                </div>
-              ))
-            )}
+                ))
+              )}
+            </div>
           </div>
         </div>
       )}
 
-      {/* Stored Query History Control Bar */}
+      {/* Stored History Control Bar */}
       {history.length > 0 && (
-        <div className="flex items-center justify-between gap-3 px-1 pt-1">
-          <div className="flex items-center gap-2">
-            <HistoryIcon className="size-4 text-sky-400" />
-            <span className="text-xs font-black uppercase tracking-wider text-foreground">
-              Stored Queries in Local Storage ({history.length})
-            </span>
-          </div>
+        <div className="flex items-center justify-between gap-3 border-y border-dashed border-border py-2.5 px-1">
+          <span className="font-mono text-[11px] font-medium uppercase tracking-widest text-muted-foreground">
+            STORED QUERIES [{history.length}]
+          </span>
 
           <button
+            type="button"
             onClick={handleClearHistory}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-card/70 px-2.5 py-1 text-xs font-semibold text-muted-foreground hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 border border-border bg-card px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-muted-foreground hover:border-brand hover:text-brand transition-colors cursor-pointer"
             title="Clear all stored queries from local storage"
           >
-            <Trash2 className="size-3.5" />
-            <span>Clear History</span>
+            <Trash2 className="size-3" />
+            <span>CLEAR ALL</span>
           </button>
         </div>
       )}
@@ -525,65 +487,66 @@ export function AiLocatorView({
           const { quickAnswer, citations = [], keyPages = [] } = data || {};
 
           return (
-            <div
+            <article
               key={entry.id}
-              className="rounded-2xl border border-border/80 bg-card/90 p-5 sm:p-6 shadow-md space-y-5 backdrop-blur-sm"
+              className="border border-border bg-card overflow-hidden"
             >
               {/* Question Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/50 pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="rounded-md bg-secondary px-2.5 py-1 font-mono text-xs font-bold text-sky-400 border border-border">
-                    Query
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border px-5 py-3.5 bg-background/70">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="bg-foreground text-background px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider shrink-0">
+                    QUERY
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold text-foreground">
+                  <h3 className="font-heading text-base sm:text-lg font-bold tracking-[-0.015em] text-foreground truncate">
                     {question}
                   </h3>
                 </div>
-                <div className="flex items-center gap-3 self-start sm:self-auto">
-                  <div className="text-[11px] font-mono text-muted-foreground flex items-center gap-1">
-                    <Clock className="size-3 text-muted-foreground/70" />
-                    <span>{date ? `${date}, ` : ""}{timestamp}</span>
-                  </div>
+                <div className="flex items-center gap-3 self-start sm:self-auto shrink-0">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    {date ? `${date} • ` : ""}
+                    {timestamp}
+                  </span>
                   <button
+                    type="button"
                     onClick={() => handleDeleteEntry(entry.id)}
-                    className="p-1 rounded-md text-muted-foreground/50 hover:text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
-                    title="Delete this query from local storage"
+                    aria-label="Delete stored query"
+                    title="Delete this query"
+                    className="border border-border p-1 text-muted-foreground hover:border-brand hover:text-brand transition-colors cursor-pointer"
                   >
-                    <Trash2 className="size-3.5" />
+                    <Trash2 className="size-3" />
                   </button>
                 </div>
               </div>
 
-              {/* Agentic Tool-Search Verification Badge */}
-              {data?.searchedTerms && data.searchedTerms.length > 0 && (
-                <div className="flex items-center gap-2 flex-wrap text-xs rounded-xl bg-sky-500/5 border border-sky-500/20 px-3 py-2">
-                  <span className="font-bold text-sky-400 flex items-center gap-1.5 text-[11px] uppercase tracking-wider">
-                    <span>⚡ Verified via Real Index Data:</span>
-                  </span>
-                  <div className="flex items-center gap-1.5 flex-wrap">
+              <div className="p-5 sm:p-6 space-y-5">
+                {/* Verified Tool Search Strip */}
+                {data?.searchedTerms && data.searchedTerms.length > 0 && (
+                  <div className="flex items-center gap-2 flex-wrap border border-dashed border-border bg-background/60 px-3 py-2">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-brand">
+                      VERIFIED INDEX:
+                    </span>
                     {data.searchedTerms.map((term, tIdx) => (
                       <span
                         key={tIdx}
-                        className="font-mono text-[11px] font-semibold bg-background px-2 py-0.5 rounded-md border border-border text-foreground shadow-xs"
+                        className="border border-border bg-card px-2 py-0.5 font-mono text-[10px] text-foreground"
                       >
-                        "{term}"
+                        &ldquo;{term}&rdquo;
                       </span>
                     ))}
                     {data.stepCount && (
-                      <span className="text-[10px] text-muted-foreground font-mono">
-                        ({data.stepCount} tool {data.stepCount === 1 ? "call" : "calls"})
+                      <span className="font-mono text-[10px] uppercase text-disable">
+                        [{data.stepCount} CALL{data.stepCount === 1 ? "" : "S"}]
                       </span>
                     )}
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* Direct 1-Line Locator Answer */}
-              {quickAnswer && (
-                <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 p-3 sm:p-3.5 text-xs sm:text-sm font-semibold text-foreground flex items-start gap-2.5">
-                  <BookMarked className="size-4 text-sky-400 mt-0.5 shrink-0" />
-                  <div className="flex-1">
-                    <span className="font-bold text-sky-400 mr-1.5">Textbook Location:</span>
+                {/* Direct Textbook Location Box */}
+                {quickAnswer && (
+                  <div className="border-l-[3px] border-brand border-y border-r border-border bg-brand/5 p-4 text-xs sm:text-sm font-medium text-foreground leading-relaxed">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-brand block mb-1">
+                      TEXTBOOK LOCATION
+                    </span>
                     <span>
                       {typeof quickAnswer === "string"
                         ? quickAnswer
@@ -593,202 +556,203 @@ export function AiLocatorView({
                         : quickAnswer}
                     </span>
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* Quick Learning & Web Resource Options */}
-              <ExternalResourceGrid topic={question} subject={activeSubject} />
+                {/* External Web & Video Options */}
+                <ExternalResourceGrid topic={question} subject={activeSubject} />
 
-              {/* Exact Textbook Citations (Hero Section) */}
-              {citations.length > 0 ? (
-                <div className="space-y-3">
-                  <div className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
-                    Exact Textbook Reference Cards ({citations.length}):
-                  </div>
+                {/* Exact Citation Reference Cards */}
+                {citations.length > 0 ? (
+                  <div className="space-y-3">
+                    <div className="font-mono text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
+                      EXACT TEXTBOOK CITATIONS [{citations.length}]
+                    </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    {citations.map((cite, cIdx) => {
-                      const matchedSub =
-                        subjects.find((s) => s.id === cite.subjectId) || activeSubject;
-                      const clr = matchedSub?.partColors?.["PART 1"] || "#38bdf8";
-                      const pageNum = parseInt(cite.page, 10) || 1;
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                      {citations.map((cite, cIdx) => {
+                        const matchedSub =
+                          subjects.find((s) => s.id === cite.subjectId) ||
+                          activeSubject;
+                        const pageNum = parseInt(cite.page, 10) || 1;
 
-                      return (
-                        <div
-                          key={cIdx}
-                          className="flex flex-col justify-between rounded-xl border border-border/80 bg-secondary/30 p-4 space-y-3 hover:border-sky-400 transition-colors shadow-xs"
-                          style={{ borderTopWidth: "4px", borderTopColor: clr }}
-                        >
-                          <div className="space-y-2.5">
-                            {/* Subject badge & Large Page Number */}
-                            <div className="flex items-center justify-between gap-2 flex-wrap">
-                              <span
-                                className="rounded-md px-2 py-0.5 text-[11px] font-black uppercase text-white shadow-xs"
-                                style={{ backgroundColor: clr }}
-                              >
-                                {cite.subjectName || matchedSub?.name}
-                              </span>
+                        return (
+                          <div
+                            key={cIdx}
+                            className="flex flex-col justify-between border border-border bg-background overflow-hidden hover:border-foreground transition-colors"
+                          >
+                            <div className="p-4 space-y-2.5">
+                              <div className="flex items-center justify-between gap-2 flex-wrap">
+                                <span className="bg-foreground text-background px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider">
+                                  {cite.subjectName || matchedSub?.name}
+                                </span>
+                                <span className="border border-brand bg-brand/10 px-2 py-0.5 font-mono text-xs font-bold text-brand">
+                                  P. {cite.pageRange || cite.page}
+                                </span>
+                              </div>
 
-                              <span className="font-mono text-sm font-black text-sky-400 bg-sky-500/15 border border-sky-500/30 px-2.5 py-0.5 rounded-lg shadow-inner">
-                                Page {cite.pageRange || cite.page}
-                              </span>
-                            </div>
+                              <div className="font-heading text-sm font-bold uppercase tracking-[-0.01em] text-foreground">
+                                {cite.bookTitle}
+                              </div>
 
-                            {/* Book Title */}
-                            <div className="text-xs font-bold text-foreground">
-                              {cite.bookTitle}
-                            </div>
+                              <div className="text-xs space-y-1">
+                                {cite.chapter && (
+                                  <div className="font-semibold text-foreground">
+                                    {cite.chapter}
+                                  </div>
+                                )}
+                                {cite.section && (
+                                  <div className="font-mono text-[11px] text-brand">
+                                    § {cite.section}
+                                  </div>
+                                )}
+                              </div>
 
-                            {/* Chapter & Section */}
-                            <div className="text-xs space-y-1">
-                              {cite.chapter && (
-                                <div className="font-bold text-foreground flex items-center gap-1.5">
-                                  <span>📖</span>
-                                  <span>{cite.chapter}</span>
-                                </div>
-                              )}
-                              {cite.section && (
-                                <div className="text-sky-300 font-semibold pl-4">
-                                  § {cite.section}
-                                </div>
+                              {(cite.details || cite.topicsCovered || cite.relevance) && (
+                                <p className="text-[11px] text-muted-foreground pt-2 border-t border-dashed border-border leading-relaxed">
+                                  {cite.details || cite.topicsCovered || cite.relevance}
+                                </p>
                               )}
                             </div>
 
-                            {/* Short details of what's on this page */}
-                            {(cite.details || cite.topicsCovered || cite.relevance) && (
-                              <p className="text-[11px] text-muted-foreground pt-1.5 border-t border-border/40 leading-relaxed">
-                                {cite.details || cite.topicsCovered || cite.relevance}
-                              </p>
-                            )}
-                          </div>
-
-                          {/* Action Buttons */}
-                          <div className="flex items-center gap-2 pt-2 border-t border-border/40 flex-wrap">
-                            <button
-                              onClick={() => {
-                                if (cite.subjectId && cite.subjectId !== activeSubject.id) {
-                                  onSwitchSubject(cite.subjectId);
-                                }
-                                onSelectPage(pageNum, cite.subjectId);
-                              }}
-                              className="rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-xs hover:opacity-90 transition-opacity cursor-pointer"
-                            >
-                              Open Page {cite.page} in Inspector →
-                            </button>
-
-                            {cite.subjectId && cite.subjectId !== activeSubject.id && (
+                            <div className="flex items-stretch border-t border-border bg-card">
                               <button
-                                onClick={() => onSwitchSubject(cite.subjectId)}
-                                className="rounded-lg bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-secondary/80 border border-border transition-colors cursor-pointer"
+                                type="button"
+                                onClick={() => {
+                                  if (
+                                    cite.subjectId &&
+                                    cite.subjectId !== activeSubject.id
+                                  ) {
+                                    onSwitchSubject(cite.subjectId);
+                                  }
+                                  onSelectPage(pageNum, cite.subjectId);
+                                }}
+                                className="group/btn flex-1 flex items-center justify-between px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-wider text-foreground heron-btn-fill cursor-pointer"
                               >
-                                Switch Book →
+                                <span>OPEN P.{cite.page}</span>
+                                <ArrowRight className="size-3.5 transition-transform group-hover/btn:translate-x-0.5" />
                               </button>
-                            )}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              ) : (
-                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-300 flex items-center justify-between gap-3">
-                  <span>No specific reference cards were pinpointed. Try rephrasing your topic or search in the Instant Topic Finder.</span>
-                  <button
-                    onClick={() => handleAsk(question)}
-                    className="shrink-0 rounded-lg bg-amber-500/20 px-3 py-1 font-bold text-amber-200 hover:bg-amber-500/30 transition-colors cursor-pointer"
-                  >
-                    Retry
-                  </button>
-                </div>
-              )}
 
-              {/* Key Pages Highlights Checklist */}
-              {keyPages.length > 0 && (
-                <div className="rounded-xl border border-border/70 bg-card/60 p-3.5 space-y-2">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                    <CheckCircle2 className="size-3.5 text-emerald-400" />
-                    <span>Key Page References:</span>
+                              {cite.subjectId &&
+                                cite.subjectId !== activeSubject.id && (
+                                  <button
+                                    type="button"
+                                    onClick={() => onSwitchSubject(cite.subjectId)}
+                                    className="border-l border-dashed border-border px-3 py-2.5 font-mono text-[10px] font-medium uppercase tracking-wider text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors cursor-pointer"
+                                  >
+                                    SWITCH
+                                  </button>
+                                )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
-                  <ul className="space-y-1.5">
-                    {keyPages.map((point, pIdx) => (
-                      <li key={pIdx} className="text-xs text-foreground/90 flex items-start gap-2">
-                        <span className="size-1.5 rounded-full bg-sky-400 mt-1.5 shrink-0" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
+                ) : (
+                  <div className="border border-dashed border-brand bg-brand/5 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <span className="text-xs text-foreground/85">
+                      No specific reference cards were pinpointed. Try rephrasing or search in the Topic Finder.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleAsk(question)}
+                      className="shrink-0 border border-brand bg-brand text-white px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider hover:bg-[#d92f00] transition-colors cursor-pointer self-start sm:self-auto"
+                    >
+                      RETRY
+                    </button>
+                  </div>
+                )}
+
+                {/* Key Pages Checklist */}
+                {keyPages.length > 0 && (
+                  <div className="border border-border bg-background/70 p-4 space-y-2.5">
+                    <div className="font-mono text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
+                      KEY PAGE REFERENCES [{keyPages.length}]
+                    </div>
+                    <ul className="space-y-1.5">
+                      {keyPages.map((point, pIdx) => (
+                        <li
+                          key={pIdx}
+                          className="text-xs text-foreground/90 flex items-start gap-2"
+                        >
+                          <Hexagon
+                            className="size-3 text-brand mt-0.5 shrink-0"
+                            strokeWidth={1.8}
+                          />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </article>
           );
         })}
       </div>
 
-      {/* Empty State / Welcome Screen */}
+      {/* Empty State */}
       {history.length === 0 && !loading && (
-        <div className="rounded-2xl border border-dashed border-border/80 bg-card/50 p-8 text-center space-y-3">
-          <div className="size-12 mx-auto rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20">
-            <Bookmark className="size-6" />
+        <div className="border border-dashed border-border bg-card heron-graph-bg p-12 text-center space-y-3">
+          <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+            [STANDBY // AWAITING QUERY]
           </div>
-          <div className="space-y-1 max-w-md mx-auto">
-            <h3 className="text-base font-bold text-foreground">
-              Instant Textbook Chapter & Page Pinpointer
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Ask where any topic, formula, or exam question is located. Gemini AI will immediately give you the Book Title, Chapter, Section, and exact Page Numbers with a 1-click button to open them in the Page Inspector!
-            </p>
-          </div>
+          <h3 className="font-heading text-xl sm:text-2xl font-bold uppercase tracking-[-0.02em] text-foreground">
+            Ask Any Topic or Exam Question
+          </h3>
+          <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
+            Gemini AI searches the verified textbook index to return exact Book Titles, Chapters,
+            Sections, and Page Numbers with 1-click jumps into the Page Inspector.
+          </p>
         </div>
       )}
 
       {/* API Key Modal */}
       {showKeyModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="flex size-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                <Key className="size-5" />
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-foreground">
-                  Gemini API Configuration
-                </h3>
-                <p className="text-xs text-muted-foreground">
-                  Enter your Google Gemini API Key
-                </p>
-              </div>
+          <div className="w-full max-w-md border border-foreground bg-card overflow-hidden">
+            <div className="flex items-center justify-between bg-foreground text-background px-5 py-3 font-mono text-[11px] uppercase tracking-wider">
+              <span className="inline-flex items-center gap-2">
+                <Key className="size-3.5 text-brand" />
+                <span>GEMINI API CONFIGURATION</span>
+              </span>
             </div>
 
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Your API key is stored securely in your browser's local environment. It is used to query the Gemini 2.5 Flash model for textbook references.
-            </p>
+            <div className="p-6 space-y-4">
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Your API key is stored locally in your browser and used solely to query Gemini for
+                verified textbook index references.
+              </p>
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-foreground">
-                Google Gemini API Key
-              </label>
-              <input
-                type="password"
-                value={tempKey}
-                onChange={(e) => setTempKey(e.target.value)}
-                placeholder="AIzaSy... or AQ.Ab8..."
-                className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-xs font-mono text-foreground outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20"
-              />
-            </div>
+              <div className="space-y-1.5">
+                <label className="block font-mono text-[10px] font-medium uppercase tracking-widest text-foreground">
+                  GOOGLE GEMINI API KEY
+                </label>
+                <input
+                  type="password"
+                  value={tempKey}
+                  onChange={(e) => setTempKey(e.target.value)}
+                  placeholder="AIzaSy... or AQ.Ab8..."
+                  className="w-full border border-border bg-background px-3.5 py-2.5 text-xs font-mono text-foreground outline-none focus:border-brand transition-colors"
+                />
+              </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2">
-              <button
-                onClick={() => setShowKeyModal(false)}
-                className="rounded-lg px-3.5 py-2 text-xs font-bold text-muted-foreground hover:bg-secondary transition-colors cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleSaveKey}
-                className="rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-md hover:opacity-90 transition-opacity cursor-pointer"
-              >
-                Save & Connect
-              </button>
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowKeyModal(false)}
+                  className="border border-border bg-background px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-wider text-foreground hover:bg-secondary transition-colors cursor-pointer"
+                >
+                  CANCEL
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSaveKey}
+                  className="border border-brand bg-brand px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-wider text-white hover:bg-[#d92f00] transition-colors cursor-pointer"
+                >
+                  SAVE &amp; CONNECT
+                </button>
+              </div>
             </div>
           </div>
         </div>

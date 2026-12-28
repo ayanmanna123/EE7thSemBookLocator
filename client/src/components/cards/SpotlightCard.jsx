@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { HighlightText } from "@/components/common/HighlightText";
 import { getAllUniquePages } from "@/lib/searchUtils";
-import { Zap, Copy, Check } from "lucide-react";
+import { Copy, Check, ArrowRight } from "lucide-react";
 
 export function SpotlightCard({
   entry,
@@ -20,7 +20,11 @@ export function SpotlightCard({
 
   if (allPages.length === 0 && !entry.see) return null;
 
-  const searchUrls = subject?.getSearchUrls ? subject.getSearchUrls(entry.topic) : null;
+  const cardSubject = entry._sourceSubject || subject;
+  const targetSubId = cardSubject?.id || subject?.id;
+  const searchUrls = cardSubject?.getSearchUrls
+    ? cardSubject.getSearchUrls(entry.topic)
+    : null;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(allPages.join(", "));
@@ -29,28 +33,27 @@ export function SpotlightCard({
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border-2 border-sky-500/50 bg-gradient-to-br from-sky-500/15 via-indigo-500/10 to-transparent p-5 shadow-lg backdrop-blur-md">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        {/* Left Side */}
-        <div className="space-y-2 flex-1">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-sky-500/20 px-2 py-0.5 text-xs font-extrabold uppercase tracking-wider text-sky-400 border border-sky-500/30">
-              <Zap className="size-4 shrink-0 fill-sky-400" /> Instant Top Match
-            </span>
-            <span className="text-xs font-semibold text-muted-foreground">
-              • {allPages.length} Total Page Reference{allPages.length === 1 ? "" : "s"}
-            </span>
-          </div>
+    <div className="relative border border-foreground bg-card overflow-hidden">
+      {/* Vermilion Top Strip */}
+      <div className="flex items-center justify-between gap-2 bg-brand text-white px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider">
+        <span>[00] // INSTANT TOP MATCH</span>
+        <span>
+          {allPages.length} PAGE REF{allPages.length === 1 ? "" : "S"}
+        </span>
+      </div>
 
-          <h3 className="text-xl sm:text-2xl font-black tracking-tight text-foreground">
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {/* Left Side: Topic + Meta + Actions */}
+        <div className="lg:col-span-8 p-5 sm:p-6 space-y-3 border-b lg:border-b-0 lg:border-r border-dashed border-border">
+          <h3 className="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-[-0.025em] leading-[1.05] text-foreground">
             <HighlightText text={entry.topic} query={query} />
           </h3>
 
-          <div className="flex items-center gap-1.5 flex-wrap text-xs">
+          <div className="flex items-center gap-1.5 flex-wrap font-mono text-[10px] uppercase tracking-wider">
             {(entry.parts || []).map((pt, idx) => (
               <span
                 key={idx}
-                className="rounded bg-sky-500/15 px-2 py-0.5 font-semibold text-sky-300 border border-sky-500/20"
+                className="border border-border bg-secondary px-2 py-0.5 text-foreground/80"
               >
                 {pt}
               </span>
@@ -58,7 +61,7 @@ export function SpotlightCard({
             {(entry.chapters || []).map((ch, idx) => (
               <span
                 key={idx}
-                className="rounded bg-indigo-500/15 px-2 py-0.5 font-semibold text-indigo-300 border border-indigo-500/20"
+                className="border border-border bg-background px-2 py-0.5 text-foreground"
               >
                 {ch}
               </span>
@@ -67,87 +70,87 @@ export function SpotlightCard({
 
           {allPages.length > directPages.length && (
             <div className="text-xs text-muted-foreground">
-              <span className="font-semibold text-foreground">
-                All Pages (incl. {entry.subtopics?.length || 0} subtopics):{" "}
+              <span className="font-mono text-[10px] uppercase tracking-wider text-foreground">
+                ALL PAGES ({entry.subtopics?.length || 0} SUBTOPICS):{" "}
               </span>
-              <span className="font-mono text-emerald-400 font-bold">
+              <span className="font-mono text-brand font-bold">
                 {allPages.join(", ")}
               </span>
             </div>
           )}
 
-          {/* Web actions */}
-          <div className="flex items-center gap-2 flex-wrap pt-1">
+          {/* Web Actions */}
+          <div className="flex items-center gap-1.5 flex-wrap pt-1">
             <button
-              onClick={() => onOpenKnowMore(entry.topic, "")}
-              className="rounded-lg bg-sky-500 px-3.5 py-1 text-xs font-bold text-white hover:bg-sky-600 transition-colors shadow-sm cursor-pointer"
+              type="button"
+              onClick={() => onOpenKnowMore(entry.topic, "", targetSubId)}
+              className="group inline-flex items-center gap-1.5 border border-foreground bg-foreground text-background px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider hover:bg-brand hover:border-brand hover:text-white transition-colors cursor-pointer"
             >
-              Know More
+              <span>KNOW MORE</span>
+              <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
             </button>
 
             {searchUrls && (
               <>
-                <a
-                  href={searchUrls.google}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-lg border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-semibold text-foreground hover:border-sky-400 hover:text-sky-400 transition-colors"
-                >
-                  Google
-                </a>
-                <a
-                  href={searchUrls.wikipedia}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-lg border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-semibold text-foreground hover:border-sky-400 hover:text-sky-400 transition-colors"
-                >
-                  Wiki
-                </a>
-                <a
-                  href={searchUrls.youtube}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-lg border border-border/80 bg-background/60 px-2.5 py-1 text-xs font-semibold text-foreground hover:border-sky-400 hover:text-sky-400 transition-colors"
-                >
-                  YouTube
-                </a>
+                {[
+                  { label: "GOOGLE", href: searchUrls.google },
+                  { label: "WIKI", href: searchUrls.wikipedia },
+                  { label: "YOUTUBE", href: searchUrls.youtube },
+                ].map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="border border-border bg-background px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-foreground/80 hover:border-foreground hover:text-foreground transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                ))}
               </>
             )}
           </div>
         </div>
 
-        {/* Right Side Direct Pages & Copy Button */}
-        <div className="flex flex-col items-start lg:items-end gap-3 shrink-0">
-          <div className="flex items-center gap-2 flex-wrap">
-            {directPages.map((p, idx) => {
-              const firstPg = parseInt(String(p).split(/[-–]/)[0], 10) || 1;
-              return (
-                <button
-                  key={idx}
-                  onClick={() => onSelectPage(firstPg)}
-                  className="rounded-xl border border-sky-400/40 bg-sky-500/20 px-3 py-1.5 font-mono text-sm font-extrabold text-sky-400 hover:bg-sky-500 hover:text-white transition-all shadow-sm hover:scale-105 active:scale-95 cursor-pointer"
-                  title={`Inspect Page ${p}`}
-                >
-                  Page {p}
-                </button>
-              );
-            })}
+        {/* Right Side: Direct Pages + Copy All */}
+        <div className="lg:col-span-4 p-5 sm:p-6 flex flex-col justify-between gap-4 heron-graph-bg">
+          <div className="space-y-2">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+              DIRECT PAGE JUMP
+            </div>
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {directPages.map((p, idx) => {
+                const firstPg = parseInt(String(p).split(/[-–]/)[0], 10) || 1;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => onSelectPage(firstPg, targetSubId)}
+                    className="border border-foreground bg-background px-3 py-1.5 font-mono text-sm font-bold text-foreground hover:bg-brand hover:border-brand hover:text-white transition-colors cursor-pointer"
+                    title={`Inspect Page ${p}`}
+                  >
+                    P. {p}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {allPages.length > 0 && (
             <button
+              type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-secondary px-3 py-1.5 text-xs font-bold text-foreground hover:bg-secondary/80 transition-colors cursor-pointer"
+              className="inline-flex w-full items-center justify-center gap-2 border border-border bg-background px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-wider text-foreground heron-btn-fill cursor-pointer"
             >
               {copied ? (
                 <>
-                  <Check className="size-3.5 text-emerald-400" />
-                  <span className="text-emerald-400 font-extrabold">Copied All Pages!</span>
+                  <Check className="size-3.5 text-brand" />
+                  <span>COPIED ALL ({allPages.length})</span>
                 </>
               ) : (
                 <>
-                  <Copy className="size-3.5 text-muted-foreground" />
-                  <span>Copy All Page Numbers ({allPages.length})</span>
+                  <Copy className="size-3.5" />
+                  <span>COPY ALL PAGES ({allPages.length})</span>
                 </>
               )}
             </button>
