@@ -152,6 +152,19 @@ export function Header({
             >
               AI Locator
             </button>
+
+            <button
+              role="tab"
+              aria-selected={activeTab === "materials"}
+              onClick={() => onChangeTab("materials")}
+              className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                activeTab === "materials"
+                  ? "bg-background text-foreground shadow-xs border border-border"
+                  : "text-muted-foreground hover:text-foreground hover:bg-background/40"
+              }`}
+            >
+              Study Material
+            </button>
           </nav>
         </div>
       </div>

@@ -12,6 +12,9 @@ const PageInspectorView = lazy(() =>
 const AiLocatorView = lazy(() =>
   import("@/views/AiLocatorView").then((m) => ({ default: m.AiLocatorView }))
 );
+const StudyMaterialView = lazy(() =>
+  import("@/views/StudyMaterialView").then((m) => ({ default: m.StudyMaterialView }))
+);
 const KnowMoreModal = lazy(() =>
   import("@/components/modals/KnowMoreModal").then((m) => ({ default: m.KnowMoreModal }))
 );
@@ -168,7 +171,20 @@ export function App() {
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
-        {loading && (
+        {activeTab === "materials" && (
+          <Suspense
+            fallback={
+              <div className="py-20 flex flex-col items-center justify-center gap-3 text-muted-foreground">
+                <Loader2 className="size-8 animate-spin text-sky-500" />
+                <span className="text-xs font-bold">Loading study material...</span>
+              </div>
+            }
+          >
+            <StudyMaterialView />
+          </Suspense>
+        )}
+
+        {activeTab !== "materials" && loading && (
           <div className="py-24 flex flex-col items-center justify-center text-center space-y-4">
             <div className="relative">
               <div className="size-20 rounded-2xl bg-white p-2.5 shadow-xl shadow-sky-500/20 border border-border flex items-center justify-center overflow-hidden">
@@ -193,7 +209,7 @@ export function App() {
           </div>
         )}
 
-        {error && !loading && (
+        {activeTab !== "materials" && error && !loading && (
           <div className="max-w-md mx-auto my-16 rounded-2xl border border-destructive/30 bg-destructive/10 p-6 text-center space-y-3">
             <AlertCircle className="size-8 text-destructive mx-auto" />
             <h2 className="text-base font-bold text-foreground">
@@ -210,7 +226,7 @@ export function App() {
           </div>
         )}
 
-        {!loading && !error && (
+        {activeTab !== "materials" && !loading && !error && (
           <Suspense
             fallback={
               <div className="py-20 flex flex-col items-center justify-center gap-3 text-muted-foreground">
