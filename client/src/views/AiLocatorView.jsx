@@ -267,51 +267,34 @@ export function AiLocatorView({
       {/* Hero AI Command Deck */}
       <div className="relative overflow-hidden rounded-2xl border border-sky-500/30 bg-gradient-to-br from-card via-sky-500/5 to-indigo-500/10 p-5 sm:p-7 shadow-lg backdrop-blur-md">
         <div className="relative z-10 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/50 pb-4">
-            <div className="flex items-center gap-3">
-              <div className="relative flex size-12 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-md shadow-sky-500/20 border border-border overflow-hidden">
-                <img
-                  src="/logo.svg"
-                  alt="EE Book Locator Logo"
-                  className="size-full object-contain"
-                />
-              </div>
-              <div>
-                <h2 className="text-lg sm:text-xl font-black tracking-tight text-foreground">
-                  Textbook Page & Chapter Pinpointer
-                </h2>
-                {activeSubject && (
-                  <p className="text-xs text-muted-foreground font-medium pt-0.5">
-                    Focused on: <span className="text-sky-500 dark:text-sky-400 font-bold">{activeSubject.name}</span>{" "}
-                    <span className="text-muted-foreground/75 font-mono">({activeSubject.bookTitle})</span>
-                  </p>
-                )}
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 flex-wrap self-start sm:self-auto">
-              {/* Quick Subject Switcher */}
-              {subjects && subjects.length > 1 && (
-                <div className="flex items-center gap-1.5 p-1 rounded-xl bg-background/70 border border-border/80">
-                  {subjects.map((sub) => {
-                    const isSelected = activeSubject?.id === sub.id;
-                    return (
-                      <button
-                        key={sub.id}
-                        onClick={() => onSwitchSubject?.(sub.id)}
-                        className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-all cursor-pointer ${
-                          isSelected
-                            ? "bg-sky-500 text-white shadow-xs"
-                            : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
-                        }`}
-                        title={sub.name}
-                      >
-                        {sub.shortName || sub.name}
-                      </button>
-                    );
-                  })}
+          <div className="space-y-3 border-b border-border/50 pb-4">
+            {/* Row 1: Title & API Key Status */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="relative flex size-12 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-md shadow-sky-500/20 border border-border overflow-hidden">
+                  <img
+                    src="/logo.svg"
+                    alt="EE Book Locator Logo"
+                    className="size-full object-contain"
+                  />
                 </div>
-              )}
+                <div className="min-w-0">
+                  <h2 className="text-lg sm:text-xl font-black tracking-tight text-foreground leading-tight">
+                    Textbook Page & Chapter Pinpointer
+                  </h2>
+                  {activeSubject && (
+                    <p className="text-xs text-muted-foreground font-medium pt-0.5 truncate">
+                      Focused on:{" "}
+                      <span className="text-sky-500 dark:text-sky-400 font-bold">
+                        {activeSubject.name}
+                      </span>{" "}
+                      <span className="text-muted-foreground/75 font-mono">
+                        ({activeSubject.bookTitle})
+                      </span>
+                    </p>
+                  )}
+                </div>
+              </div>
 
               {/* API Key Status / Setting */}
               <button
@@ -319,17 +302,40 @@ export function AiLocatorView({
                   setTempKey(apiKey);
                   setShowKeyModal(true);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background/80 px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-secondary transition-colors cursor-pointer"
+                className="self-start sm:self-auto shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg border border-border bg-background/80 px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-secondary transition-colors cursor-pointer"
               >
-                <Key className="size-3.5 text-amber-400" />
+                <Key className="size-3.5 text-amber-400 shrink-0" />
                 <span>{hasGeminiApiKey() ? "API Connected" : "Set API Key"}</span>
                 <span
-                  className={`size-2 rounded-full ${
+                  className={`size-2 rounded-full shrink-0 ${
                     hasGeminiApiKey() ? "bg-emerald-500" : "bg-destructive animate-ping"
                   }`}
                 />
               </button>
             </div>
+
+            {/* Row 2: Quick Subject Switcher */}
+            {subjects && subjects.length > 1 && (
+              <div className="flex items-center gap-1.5 flex-wrap p-1 rounded-xl bg-background/70 border border-border/80 w-fit max-w-full">
+                {subjects.map((sub) => {
+                  const isSelected = activeSubject?.id === sub.id;
+                  return (
+                    <button
+                      key={sub.id}
+                      onClick={() => onSwitchSubject?.(sub.id)}
+                      className={`rounded-lg px-3 py-1 text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                        isSelected
+                          ? "bg-sky-500 text-white shadow-xs"
+                          : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
+                      }`}
+                      title={sub.name}
+                    >
+                      {sub.shortName || sub.name}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* AI Search & Prompt Input */}
