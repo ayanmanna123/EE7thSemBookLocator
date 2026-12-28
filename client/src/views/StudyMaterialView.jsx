@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FileText, BookOpen, ExternalLink, Download, History } from "lucide-react";
+import { LowPolyPattern } from "@/components/common/LowPolyPattern";
 import {
   PYQ_FOLDER_URL,
   PYQ_SUBJECTS,
@@ -91,35 +92,37 @@ function MaterialCard({ item }) {
   const Icon = item.category === "Syllabus" ? FileText : BookOpen;
 
   return (
-    <div
-      className="group relative flex flex-col justify-between rounded-2xl border border-border/80 bg-card/90 p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400/60 hover:shadow-md overflow-hidden"
-      style={{ borderTopWidth: "4px", borderTopColor: item.accent }}
-    >
+    <div className="group relative flex flex-col justify-between rounded-2xl border border-border/80 bg-card/95 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400/60 hover:shadow-md overflow-hidden">
       <a
         href={item.url}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Open ${item.title} PDF in new tab`}
-        className="flex-1 flex flex-col gap-3 outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-lg"
+        className="flex-1 flex flex-col outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
       >
-        <div className="flex items-start justify-between gap-3">
-          <span
-            className="flex size-11 shrink-0 items-center justify-center rounded-xl border transition-transform duration-200 group-hover:scale-105"
-            style={{
-              backgroundColor: `${item.accent}18`,
-              borderColor: `${item.accent}40`,
-              color: item.accent,
-            }}
-          >
-            <Icon className="size-5 shrink-0" />
-          </span>
+        {/* Low-Poly Geometric Header Art */}
+        <div className="relative h-28 w-full overflow-hidden">
+          <LowPolyPattern
+            seed={item.id}
+            cols={6}
+            rows={3}
+            className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
 
-          <span className="rounded-md border border-border/70 bg-secondary/70 px-2 py-0.5 font-mono text-[11px] font-semibold text-muted-foreground">
-            {item.sizeLabel}
-          </span>
+          <div className="relative z-10 flex h-full items-start justify-between p-3.5">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/85 dark:bg-slate-950/75 backdrop-blur-md border border-white/60 dark:border-white/15 shadow-sm transition-transform duration-200 group-hover:scale-105">
+              <Icon className="size-5 shrink-0" style={{ color: item.accent }} />
+            </span>
+
+            <span className="rounded-md bg-white/85 dark:bg-slate-950/75 backdrop-blur-md border border-white/60 dark:border-white/15 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-800 dark:text-slate-100 shadow-sm">
+              {item.sizeLabel}
+            </span>
+          </div>
         </div>
 
-        <div className="space-y-1">
+        {/* Text Content */}
+        <div className="p-4 pb-2 space-y-1">
           <h3 className="text-base font-extrabold text-foreground leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
             {item.title}
           </h3>
@@ -129,7 +132,7 @@ function MaterialCard({ item }) {
         </div>
       </a>
 
-      <div className="mt-4 pt-3 border-t border-border/60 flex items-center justify-between gap-2">
+      <div className="mx-4 mb-4 mt-2 pt-3 border-t border-border/60 flex items-center justify-between gap-2">
         <a
           href={item.url}
           target="_blank"
@@ -159,52 +162,77 @@ function MaterialCard({ item }) {
 
 function PyqSubjectCard({ sub }) {
   return (
-    <div
-      className="rounded-2xl border border-border/80 bg-card/90 p-4 sm:p-5 shadow-sm space-y-3.5"
-      style={{ borderLeftWidth: "4px", borderLeftColor: sub.accent }}
-    >
-      <div className="flex items-center justify-between gap-2 flex-wrap">
-        <div className="flex items-center gap-2 flex-wrap">
-          <h3 className="text-sm sm:text-base font-extrabold text-foreground">
-            {sub.name}
-          </h3>
-          <span className="rounded-md border border-border/70 bg-secondary/70 px-2 py-0.5 font-mono text-[11px] font-semibold text-muted-foreground">
-            {sub.code}
-          </span>
-          {sub.isOther && (
-            <span className="rounded-md border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
-              Other Subject
-            </span>
-          )}
-        </div>
-        <span className="text-[11px] font-bold text-muted-foreground">
-          {sub.papers.length} {sub.papers.length === 1 ? "Paper" : "Papers"}
-        </span>
+    <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 shadow-sm">
+      {/* Low-Poly Geometric Top Strip */}
+      <div className="relative h-2.5 w-full overflow-hidden">
+        <LowPolyPattern
+          seed={sub.id}
+          cols={10}
+          rows={1}
+          className="h-full w-full"
+        />
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
-        {sub.papers.map((paper, idx) => (
-          <a
-            key={paper.id}
-            href={getDriveViewUrl(paper.id)}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={`Open ${sub.name} ${paper.year} (${paper.label}) in Chrome`}
-            aria-label={`Open ${sub.name} ${paper.year} PYQ (${paper.label})`}
-            className="group flex flex-col justify-between gap-1 rounded-xl border border-border/75 bg-secondary/40 hover:bg-sky-500/10 hover:border-sky-400/60 px-3 py-2.5 transition-all hover:-translate-y-0.5"
-          >
-            <div className="flex items-center justify-between gap-1">
-              <span className="font-mono text-sm font-extrabold text-foreground group-hover:text-sky-600 dark:group-hover:text-sky-400">
-                {paper.year}
+      {/* Subtle Low-Poly Corner Wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-0 h-28 w-52 opacity-20 dark:opacity-15"
+        style={{
+          maskImage: "linear-gradient(to left, black, transparent)",
+          WebkitMaskImage: "linear-gradient(to left, black, transparent)",
+        }}
+      >
+        <LowPolyPattern seed={sub.id} cols={5} rows={2} className="h-full w-full" />
+      </div>
+
+      <div className="relative z-10 p-4 sm:p-5 space-y-3.5">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span
+              className="size-2.5 rounded-full shrink-0"
+              style={{ backgroundColor: sub.accent }}
+            />
+            <h3 className="text-sm sm:text-base font-extrabold text-foreground">
+              {sub.name}
+            </h3>
+            <span className="rounded-md border border-border/70 bg-secondary/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-muted-foreground">
+              {sub.code}
+            </span>
+            {sub.isOther && (
+              <span className="rounded-md border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
+                Other Subject
               </span>
-              <ExternalLink className="size-3 text-muted-foreground/60 group-hover:text-sky-500 shrink-0" />
-            </div>
-            <div className="flex items-center justify-between gap-1 text-[10px] font-mono text-muted-foreground">
-              <span className="truncate">{paper.label}</span>
-              <span className="shrink-0 opacity-60">#{idx + 1}</span>
-            </div>
-          </a>
-        ))}
+            )}
+          </div>
+          <span className="rounded-md bg-card/80 backdrop-blur-xs border border-border/60 px-2 py-0.5 text-[11px] font-bold text-muted-foreground">
+            {sub.papers.length} {sub.papers.length === 1 ? "Paper" : "Papers"}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
+          {sub.papers.map((paper, idx) => (
+            <a
+              key={paper.id}
+              href={getDriveViewUrl(paper.id)}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={`Open ${sub.name} ${paper.year} (${paper.label}) in Chrome`}
+              aria-label={`Open ${sub.name} ${paper.year} PYQ (${paper.label})`}
+              className="group flex flex-col justify-between gap-1 rounded-xl border border-border/75 bg-background/80 hover:bg-sky-500/10 hover:border-sky-400/60 px-3 py-2.5 transition-all hover:-translate-y-0.5"
+            >
+              <div className="flex items-center justify-between gap-1">
+                <span className="font-mono text-sm font-extrabold text-foreground group-hover:text-sky-600 dark:group-hover:text-sky-400">
+                  {paper.year}
+                </span>
+                <ExternalLink className="size-3 text-muted-foreground/60 group-hover:text-sky-500 shrink-0" />
+              </div>
+              <div className="flex items-center justify-between gap-1 text-[10px] font-mono text-muted-foreground">
+                <span className="truncate">{paper.label}</span>
+                <span className="shrink-0 opacity-60">#{idx + 1}</span>
+              </div>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   );
