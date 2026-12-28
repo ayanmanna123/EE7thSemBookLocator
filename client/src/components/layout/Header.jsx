@@ -1,6 +1,34 @@
 import { useState } from "react";
-import { Sun, Moon, ChevronDown, X } from "lucide-react";
-import logoSvg from "@/assets/Electrical Engineering Book Locator Logo.svg";
+import { Sun, Moon, Menu, X, ChevronDown, ArrowRight } from "lucide-react";
+
+function WireframeCubeMark({ className = "size-7" }) {
+  return (
+    <svg
+      viewBox="0 0 36 36"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <polygon
+        points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+      <polyline
+        points="5,10.5 18,18 31,10.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+      <line x1="18" y1="18" x2="18" y2="33" stroke="currentColor" strokeWidth="1.4" />
+      <polygon
+        points="18,10 25,14 25,22 18,26 11,22 11,14"
+        stroke="#fa3600"
+        strokeWidth="1.2"
+        strokeDasharray="2 2"
+      />
+    </svg>
+  );
+}
 
 export function Header({
   subject,
@@ -14,15 +42,10 @@ export function Header({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { id: "search", label: "Topic Finder", title: "Instant Topic Finder" },
-    { id: "toc", label: "Atlas", title: "Parts & Chapters Atlas" },
-    {
-      id: "page",
-      label: "Pages",
-      title: `Page Inspector (1–${subject?.totalPages || 1134})`,
-    },
-    { id: "ai", label: "AI Locator", title: "AI Textbook Locator" },
-    { id: "materials", label: "Study Material", title: "Syllabus, Organizers & PYQs" },
+    { id: "search", label: "TOPIC FINDER" },
+    { id: "toc", label: "ATLAS" },
+    { id: "page", label: "PAGES" },
+    { id: "materials", label: "STUDY MATERIAL" },
   ];
 
   const handleNavClick = (tabId) => {
@@ -30,44 +53,35 @@ export function Header({
     setMobileMenuOpen(false);
   };
 
+  const showSubjectPicker =
+    activeTab !== "home" && activeTab !== "materials" && subjects.length > 1;
+
   return (
-    <header className="sticky top-0 z-40 pt-3 sm:pt-4 px-3 sm:px-6 pointer-events-none">
-      <div className="max-w-7xl mx-auto pointer-events-auto relative">
-        {/* True Liquid-Glass Floating Pill Navbar (premotio-inspired) */}
-        <div
-          className="relative flex h-14 items-center justify-between gap-2 rounded-full pl-3.5 sm:pl-5 pr-2 transition-all duration-300 border border-white/65 dark:border-white/15 bg-gradient-to-b from-white/55 via-white/35 to-white/25 dark:from-white/[0.12] dark:via-white/[0.06] dark:to-white/[0.04] backdrop-blur-2xl backdrop-saturate-[180%] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),inset_0_-1px_0_rgba(15,23,42,0.06),0_10px_32px_-8px_rgba(15,23,42,0.12),0_0_0_1px_rgba(15,23,42,0.06)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),inset_0_-1px_0_rgba(0,0,0,0.25),0_12px_36px_-8px_rgba(0,0,0,0.55),0_0_0_1px_rgba(255,255,255,0.05)] overflow-hidden"
-        >
-          {/* Subtle Top Specular Glass Sheen */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/95 dark:via-white/35 to-transparent"
-          />
+    <header className="sticky top-0 z-40 w-full bg-background/95 backdrop-blur-sm border-b border-border transition-colors">
+      <div className="flex h-[60px] w-full items-stretch justify-between">
+        {/* Left Half: Wireframe Cube Mark + Bold Uppercase Wordmark (+ Subject Picker inside tool views) */}
+        <div className="flex items-center gap-4 pl-4 sm:pl-6 pr-3 min-w-0">
+          <button
+            type="button"
+            onClick={() => handleNavClick("home")}
+            aria-label="Go to EE7 Atlas landing page"
+            className="flex items-center gap-2.5 text-foreground hover:text-brand transition-colors shrink-0 cursor-pointer"
+          >
+            <WireframeCubeMark className="size-7 shrink-0" />
+            <span className="font-heading text-base sm:text-lg font-bold uppercase tracking-[-0.02em] whitespace-nowrap">
+              EE7 ATLAS
+            </span>
+          </button>
 
-          {/* Left: Logo + Subject Switcher */}
-          <div className="relative z-10 flex items-center gap-2.5 min-w-0">
-            <button
-              type="button"
-              onClick={() => handleNavClick("search")}
-              aria-label="Go to Topic Finder home"
-              className="flex size-8 sm:size-9 shrink-0 items-center justify-center rounded-full bg-white/85 p-0.5 border border-white/80 shadow-[0_2px_8px_rgba(15,23,42,0.08)] overflow-hidden transition-transform hover:scale-105 cursor-pointer"
-            >
-              <img
-                src={logoSvg}
-                alt="EE Book Locator Logo"
-                width="36"
-                height="36"
-                className="size-full object-contain"
-              />
-            </button>
-
-            {subjects.length > 1 ? (
+          {showSubjectPicker && (
+            <div className="hidden sm:flex items-center border-l border-border pl-4 h-full min-w-0">
               <div className="relative inline-flex items-center min-w-0">
                 <select
                   value={subject?.id}
                   onChange={(e) => onSelectSubject(e.target.value)}
                   aria-label="Select textbook subject"
                   title={subject?.bookTitle || subject?.name}
-                  className="appearance-none rounded-full border border-transparent hover:border-white/70 dark:hover:border-white/15 bg-transparent hover:bg-white/35 dark:hover:bg-white/10 pl-2.5 pr-6 py-1 text-xs sm:text-[13px] font-semibold tracking-tight text-foreground cursor-pointer outline-none transition-all focus:border-sky-400/50 max-w-[165px] sm:max-w-[205px] truncate"
+                  className="appearance-none bg-transparent border border-border hover:border-foreground pl-2.5 pr-7 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-foreground cursor-pointer outline-none transition-colors focus:border-brand max-w-[190px] md:max-w-[230px] truncate"
                 >
                   {subjects.map((sub) => (
                     <option
@@ -79,106 +93,155 @@ export function Header({
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-1.5 size-3.5 text-foreground/60" />
+                <ChevronDown className="pointer-events-none absolute right-2 size-3.5 text-muted-foreground" />
               </div>
-            ) : (
-              <span className="text-sm font-semibold tracking-tight text-foreground truncate">
-                {subject?.bookTitle || "Book Locator"}
-              </span>
-            )}
-          </div>
+            </div>
+          )}
+        </div>
 
-          {/* Center: Clean Single-Row Glass Navigation Links */}
+        {/* Right Half: Flush Hairline-Bordered Architectural Grid Cells */}
+        <div className="hidden lg:flex items-stretch shrink-0">
           <nav
             role="tablist"
-            aria-label="Navigation Tabs"
-            className="hidden lg:flex items-center gap-1 absolute left-1/2 -translate-x-1/2 z-10"
+            aria-label="Primary Navigation"
+            className="flex items-stretch"
           >
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
               return (
                 <button
                   key={item.id}
+                  type="button"
                   role="tab"
                   aria-selected={isActive}
-                  title={item.title}
                   onClick={() => handleNavClick(item.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-[13px] whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                  className={`relative flex items-center justify-center border-l border-border px-5 xl:px-6 font-mono text-[12px] font-medium uppercase tracking-wide whitespace-nowrap transition-colors cursor-pointer ${
                     isActive
-                      ? "font-semibold text-foreground bg-white/75 dark:bg-white/[0.16] border border-white/80 dark:border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_rgba(15,23,42,0.08)]"
-                      : "font-medium text-foreground/75 hover:text-foreground border border-transparent hover:bg-white/40 dark:hover:bg-white/[0.08]"
+                      ? "bg-foreground text-background"
+                      : "text-foreground hover:bg-secondary/80"
                   }`}
                 >
                   {item.label}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0 inset-x-0 h-[2px] bg-brand"
+                    />
+                  )}
                 </button>
               );
             })}
           </nav>
 
-          {/* Right: Frosted Glass Theme Toggle + Mobile Menu */}
-          <div className="relative z-10 flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={isDarkMode ? "Switch to light theme" : "Switch to dark theme"}
-              title={isDarkMode ? "Light mode" : "Dark mode"}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/70 dark:border-white/15 bg-white/45 dark:bg-white/[0.08] hover:bg-white/75 dark:hover:bg-white/[0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_2px_6px_rgba(15,23,42,0.06)] text-foreground transition-all cursor-pointer"
-            >
-              {isDarkMode ? (
-                <Sun className="size-4 text-amber-400" />
-              ) : (
-                <Moon className="size-4 text-foreground/80" />
-              )}
-            </button>
+          {/* Theme Toggle Cell */}
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDarkMode ? "Switch to light theme" : "Switch to dark theme"}
+            title={isDarkMode ? "Light Theme" : "Dark Theme"}
+            className="flex w-[60px] items-center justify-center border-l border-border text-foreground hover:bg-secondary/80 transition-colors cursor-pointer"
+          >
+            {isDarkMode ? (
+              <Sun className="size-4 text-brand" />
+            ) : (
+              <Moon className="size-4" />
+            )}
+          </button>
 
-            {/* Minimal Two-Bar Hamburger for tablet/mobile */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={mobileMenuOpen}
-              className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full border border-white/70 dark:border-white/15 bg-white/60 dark:bg-white/[0.12] hover:bg-white/80 dark:hover:bg-white/[0.2] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_2px_6px_rgba(15,23,42,0.08)] text-foreground transition-all active:scale-95 cursor-pointer"
-            >
-              {mobileMenuOpen ? (
-                <X className="size-4" />
-              ) : (
-                <span className="flex flex-col gap-1.5" aria-hidden="true">
-                  <span className="block h-[1.5px] w-4 rounded-full bg-current" />
-                  <span className="block h-[1.5px] w-4 rounded-full bg-current" />
-                </span>
-              )}
-            </button>
-          </div>
+          {/* Heron-style Vermilion CTA Cell (Label Top-Left, Arrow Bottom-Right) */}
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "ai"}
+            onClick={() => handleNavClick("ai")}
+            className={`group relative flex w-[168px] flex-col justify-between border-l border-border px-4 py-2 text-left font-mono text-[12px] font-medium uppercase tracking-wide transition-colors cursor-pointer ${
+              activeTab === "ai"
+                ? "bg-brand text-white"
+                : "text-brand hover:bg-brand hover:text-white"
+            }`}
+          >
+            <span className="leading-none">AI LOCATOR</span>
+            <span className="flex justify-end leading-none">
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
+          </button>
         </div>
 
-        {/* Mobile / Tablet Floating Glass Menu Drawer */}
-        {mobileMenuOpen && (
-          <nav
-            role="tablist"
-            aria-label="Mobile Navigation Tabs"
-            className="lg:hidden mt-2 rounded-3xl border border-white/65 dark:border-white/15 bg-gradient-to-b from-white/75 to-white/55 dark:from-card/85 dark:to-card/70 p-2 backdrop-blur-2xl backdrop-saturate-[180%] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_16px_40px_-8px_rgba(15,23,42,0.18)] flex flex-col gap-1"
+        {/* Mobile Controls */}
+        <div className="flex lg:hidden items-stretch shrink-0">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDarkMode ? "Switch to light theme" : "Switch to dark theme"}
+            className="flex w-[54px] items-center justify-center border-l border-border text-foreground hover:bg-secondary/70 cursor-pointer"
           >
-            {navItems.map((item) => {
-              const isActive = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => handleNavClick(item.id)}
-                  className={`w-full text-left rounded-2xl px-4 py-2.5 text-sm transition-all cursor-pointer ${
-                    isActive
-                      ? "font-semibold bg-white/85 dark:bg-white/[0.16] text-foreground border border-white/80 dark:border-white/20 shadow-xs"
-                      : "font-medium text-foreground/80 hover:text-foreground border border-transparent hover:bg-white/45 dark:hover:bg-white/[0.08]"
-                  }`}
-                >
-                  {item.title}
-                </button>
-              );
-            })}
-          </nav>
-        )}
+            {isDarkMode ? (
+              <Sun className="size-4 text-brand" />
+            ) : (
+              <Moon className="size-4" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+            className="flex w-[54px] items-center justify-center border-l border-border bg-foreground text-background cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile Dropdown Drawer */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden border-t border-border bg-background divide-y divide-border">
+          {showSubjectPicker && (
+            <div className="p-3 bg-secondary/40">
+              <label className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1.5">
+                Active Textbook
+              </label>
+              <select
+                value={subject?.id}
+                onChange={(e) => onSelectSubject(e.target.value)}
+                className="w-full bg-background border border-border px-3 py-2 font-mono text-xs uppercase text-foreground outline-none focus:border-brand"
+              >
+                {subjects.map((sub) => (
+                  <option key={sub.id} value={sub.id}>
+                    {sub.shortName ? `${sub.shortName} — ${sub.name}` : sub.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          {[
+            { id: "home", label: "HOME" },
+            ...navItems,
+            { id: "ai", label: "AI LOCATOR", isBrand: true },
+          ].map((item) => {
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavClick(item.id)}
+                className={`flex w-full items-center justify-between px-5 py-3.5 font-mono text-xs font-medium uppercase tracking-wider transition-colors cursor-pointer ${
+                  isActive
+                    ? "bg-foreground text-background"
+                    : item.isBrand
+                    ? "text-brand hover:bg-brand hover:text-white"
+                    : "text-foreground hover:bg-secondary/70"
+                }`}
+              >
+                <span>{item.label}</span>
+                <ArrowRight className="size-3.5" />
+              </button>
+            );
+          })}
+        </div>
+      )}
     </header>
   );
 }

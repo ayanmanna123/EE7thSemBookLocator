@@ -5,9 +5,15 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: 'Plus Jakarta Sans', var(--font-sans);
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: 'Space Grotesk', Arial, sans-serif;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, Arial, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-brand: var(--heron-brand);
+  --color-granite: var(--heron-granite);
+  --color-disable: var(--heron-disable);
+  --color-paper: var(--heron-paper);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -39,56 +45,84 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
 }
 
+/* =====================================================================
+ * Heron AI Architectural Drafting / Swiss-Brutalist CAD Color Palette
+ * ===================================================================== */
 :root {
-  --background: oklch(0.975 0.005 260);
-  --foreground: oklch(0.18 0.02 260);
-  --card: oklch(0.995 0.002 260);
-  --card-foreground: oklch(0.18 0.02 260);
-  --popover: oklch(0.995 0.002 260);
-  --popover-foreground: oklch(0.18 0.02 260);
-  --primary: oklch(0.52 0.18 245);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.93 0.01 260);
-  --secondary-foreground: oklch(0.25 0.03 260);
-  --muted: oklch(0.94 0.01 260);
-  --muted-foreground: oklch(0.48 0.02 260);
-  --accent: oklch(0.92 0.02 250);
-  --accent-foreground: oklch(0.2 0.04 250);
-  --destructive: oklch(0.58 0.22 25);
-  --border: oklch(0.88 0.01 260);
-  --input: oklch(0.88 0.01 260);
-  --ring: oklch(0.55 0.18 245);
-  --radius: 0.625rem;
+  --heron-paper: #f3f2ee;
+  --heron-ink: #282828;
+  --heron-ink-secondary: #414140;
+  --heron-ink-tertiary: #282828b8;
+  --heron-granite: #626260;
+  --heron-surface: #72726f;
+  --heron-disable: #b4b4b0;
+  --heron-border: #b3b3af;
+  --heron-brand: #fa3600;
+  --heron-grid-line: rgba(40, 40, 40, 0.08);
+  --heron-tick: rgba(40, 40, 40, 0.28);
+
+  --background: #f3f2ee;
+  --foreground: #282828;
+  --card: #f7f6f2;
+  --card-foreground: #282828;
+  --popover: #f7f6f2;
+  --popover-foreground: #282828;
+  --primary: #fa3600;
+  --primary-foreground: #ffffff;
+  --secondary: #e9e7e1;
+  --secondary-foreground: #282828;
+  --muted: #eceae4;
+  --muted-foreground: #626260;
+  --accent: #e5e3dc;
+  --accent-foreground: #282828;
+  --destructive: #fa3600;
+  --border: #b3b3af;
+  --input: #b3b3af;
+  --ring: #fa3600;
+  --radius: 0px;
 }
 
 .dark {
-  --background: oklch(0.12 0.02 260);
-  --foreground: oklch(0.97 0.01 260);
-  --card: oklch(0.16 0.025 260);
-  --card-foreground: oklch(0.97 0.01 260);
-  --popover: oklch(0.15 0.025 260);
-  --popover-foreground: oklch(0.97 0.01 260);
-  --primary: oklch(0.68 0.17 220);
-  --primary-foreground: oklch(0.12 0.02 260);
-  --secondary: oklch(0.22 0.03 260);
-  --secondary-foreground: oklch(0.95 0.01 260);
-  --muted: oklch(0.2 0.025 260);
-  --muted-foreground: oklch(0.65 0.02 260);
-  --accent: oklch(0.24 0.04 240);
-  --accent-foreground: oklch(0.95 0.01 260);
-  --destructive: oklch(0.65 0.2 25);
-  --border: oklch(0.26 0.025 260);
-  --input: oklch(0.24 0.025 260);
-  --ring: oklch(0.68 0.17 220);
+  --heron-paper: #161615;
+  --heron-ink: #f1efe9;
+  --heron-ink-secondary: #d4d2cb;
+  --heron-ink-tertiary: rgba(241, 239, 233, 0.72);
+  --heron-granite: #9c9b95;
+  --heron-surface: #82817c;
+  --heron-disable: #4c4c48;
+  --heron-border: #3c3c38;
+  --heron-brand: #fa3600;
+  --heron-grid-line: rgba(241, 239, 233, 0.06);
+  --heron-tick: rgba(241, 239, 233, 0.22);
+
+  --background: #161615;
+  --foreground: #f1efe9;
+  --card: #1c1c1a;
+  --card-foreground: #f1efe9;
+  --popover: #1c1c1a;
+  --popover-foreground: #f1efe9;
+  --primary: #fa3600;
+  --primary-foreground: #ffffff;
+  --secondary: #242422;
+  --secondary-foreground: #f1efe9;
+  --muted: #222220;
+  --muted-foreground: #9c9b95;
+  --accent: #2a2a27;
+  --accent-foreground: #f1efe9;
+  --destructive: #fa3600;
+  --border: #3c3c38;
+  --input: #3c3c38;
+  --ring: #fa3600;
 }
 
 @layer base {
@@ -96,22 +130,109 @@
     @apply border-border outline-ring/50;
     box-sizing: border-box;
   }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  html::selection {
+    background-color: #e15c46;
+    color: #ffffff;
+  }
+
   body {
     @apply bg-background text-foreground font-sans;
-    background-image:
-      radial-gradient(at 15% 0%, rgba(56, 189, 248, 0.08) 0px, transparent 40%),
-      radial-gradient(at 85% 5%, rgba(129, 140, 248, 0.08) 0px, transparent 40%);
-    background-attachment: fixed;
     min-height: 100vh;
+    background-image:
+      linear-gradient(to right, var(--heron-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--heron-grid-line) 1px, transparent 1px);
+    background-size: 96px 96px;
+    background-attachment: fixed;
+    background-position: -1px -1px;
   }
-  button:not(:disabled), [role="button"]:not(:disabled) {
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
   mark {
-    background-color: rgba(250, 204, 21, 0.3);
+    background-color: rgba(250, 54, 0, 0.22);
     color: inherit;
     padding: 0 3px;
-    border-radius: 3px;
     font-weight: 700;
   }
+}
+
+/* =====================================================================
+ * Architectural CAD Drafting Utilities
+ * ===================================================================== */
+.heron-graph-bg {
+  background-image:
+    linear-gradient(to right, var(--heron-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--heron-grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.heron-ruler-frame {
+  position: relative;
+  border: 1px solid var(--heron-border);
+}
+
+.heron-ruler-ticks-x {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--heron-tick) 0,
+    var(--heron-tick) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+.heron-ruler-ticks-y {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--heron-tick) 0,
+    var(--heron-tick) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+.heron-btn-fill {
+  position: relative;
+  overflow: hidden;
+  transition: color 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.heron-btn-fill:hover {
+  background-color: var(--heron-ink);
+  color: var(--heron-paper);
+  border-color: var(--heron-ink);
+}
+
+.heron-btn-brand:hover {
+  background-color: #d92f00;
+  border-color: #d92f00;
+}
+
+@keyframes heron-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.heron-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: heron-marquee 26s linear infinite;
+}
+
+.heron-marquee-track:hover {
+  animation-play-state: paused;
 }

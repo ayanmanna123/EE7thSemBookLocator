@@ -3,8 +3,12 @@ import { SUBJECTS, DEFAULT_SUBJECT_ID } from "@/config/subjects";
 import { useSubjectData } from "@/hooks/useSubjectData";
 import { Header } from "@/components/layout/Header";
 import { SearchView } from "@/views/SearchView";
+import { CustomCursor } from "@/components/common/CustomCursor";
 import { AlertCircle, RefreshCw, Loader2 } from "lucide-react";
 
+const LandingView = lazy(() =>
+  import("@/views/LandingView").then((m) => ({ default: m.LandingView }))
+);
 const TocView = lazy(() => import("@/views/TocView").then((m) => ({ default: m.TocView })));
 const PageInspectorView = lazy(() =>
   import("@/views/PageInspectorView").then((m) => ({ default: m.PageInspectorView }))
@@ -33,7 +37,7 @@ export function App() {
     allSubjectsDataMap,
   } = useSubjectData(SUBJECTS, activeSubjectId);
 
-  const [activeTab, setActiveTab] = useState("search");
+  const [activeTab, setActiveTab] = useState("home");
   const [query, setQuery] = useState("");
   const [selectedPart, setSelectedPart] = useState("ALL");
   const [selectedChapter, setSelectedChapter] = useState("ALL");
@@ -157,7 +161,8 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors selection:bg-sky-500/20 selection:text-sky-300">
+    <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors selection:bg-brand/20 selection:text-brand">
+      <CustomCursor />
       <Header
         subject={activeSubject}
         subjects={SUBJECTS}
@@ -168,13 +173,29 @@ export function App() {
         onToggleTheme={() => setIsDarkMode(!isDarkMode)}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+      <main className={activeTab === "home" ? "flex-1 w-full" : "flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6"}>
+        {activeTab === "home" && (
+          <Suspense
+            fallback={
+              <div className="py-24 flex flex-col items-center justify-center gap-3 text-muted-foreground">
+                <Loader2 className="size-7 animate-spin text-brand" />
+                <span className="font-mono text-xs uppercase tracking-wider">Loading EE7 Atlas...</span>
+              </div>
+            }
+          >
+            <LandingView
+              onNavigate={setActiveTab}
+              onSelectSubject={(subId) => handleSubjectChange(subId, false)}
+            />
+          </Suspense>
+        )}
+
         {activeTab === "materials" && (
           <Suspense
             fallback={
               <div className="py-20 flex flex-col items-center justify-center gap-3 text-muted-foreground">
-                <Loader2 className="size-8 animate-spin text-sky-500" />
-                <span className="text-xs font-bold">Loading study material...</span>
+                <Loader2 className="size-8 animate-spin text-brand" />
+                <span className="font-mono text-xs uppercase tracking-wider">Loading study material...</span>
               </div>
             }
           >
@@ -182,7 +203,7 @@ export function App() {
           </Suspense>
         )}
 
-        {activeTab !== "materials" && loading && (
+        {activeTab !== "home" && activeTab !== "materials" && loading && (
           <div className="py-24 flex flex-col items-center justify-center text-center space-y-4">
             <div className="relative">
               <div className="size-20 rounded-2xl bg-white p-2.5 shadow-xl shadow-sky-500/20 border border-border flex items-center justify-center overflow-hidden">
@@ -207,7 +228,7 @@ export function App() {
           </div>
         )}
 
-        {activeTab !== "materials" && error && !loading && (
+        {activeTab !== "home" && activeTab !== "materials" && error && !loading && (
           <div className="max-w-md mx-auto my-16 rounded-2xl border border-destructive/30 bg-destructive/10 p-6 text-center space-y-3">
             <AlertCircle className="size-8 text-destructive mx-auto" />
             <h2 className="text-base font-bold text-foreground">
@@ -224,7 +245,7 @@ export function App() {
           </div>
         )}
 
-        {activeTab !== "materials" && !loading && !error && (
+        {activeTab !== "home" && activeTab !== "materials" && !loading && !error && (
           <Suspense
             fallback={
               <div className="py-20 flex flex-col items-center justify-center gap-3 text-muted-foreground">
@@ -313,25 +334,25 @@ export function App() {
         )}
       </Suspense>
 
-      <footer className="border-t border-border/60 bg-secondary/30 py-6 text-center text-xs text-muted-foreground">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <img
-              src="/logo.svg"
-              alt="EE Book Locator Logo"
-              width="24"
-              height="24"
-              loading="lazy"
-              decoding="async"
-              className="size-6 object-contain rounded bg-white/90 p-0.5 border border-border"
-            />
-            <span>EE 7th Semester Multi-Subject Book Locator • Built with React, Tailwind CSS & Shadcn UI</span>
+      {activeTab !== "home" && (
+        <footer className="border-t border-border bg-background py-5 text-xs text-muted-foreground">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("home");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="hover:text-brand transition-colors cursor-pointer"
+            >
+              EE7 ATLAS // BOOK LOCATOR
+            </button>
+            <div>
+              {activeSubject.name} ({activeSubject.code}) • {activeSubject.bookTitle}
+            </div>
           </div>
-          <div className="font-mono text-[11px]">
-            {activeSubject.name} ({activeSubject.code}) • {activeSubject.bookTitle}
-          </div>
-        </div>
-      </footer>
+        </footer>
+      )}
     </div>
   );
 }
