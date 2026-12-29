@@ -297,75 +297,154 @@ export function LandingView({ onNavigate, onSelectSubject }) {
                 REV 2026.12 // VERIFIED
               </span>
 
-              {/* Centerpiece Electrical Isometric Blueprint SVG */}
-              <div className="relative w-full max-w-4xl">
+              {/* Centerpiece Animated Electrical Isometric Blueprint SVG */}
+              <div className="relative w-full max-w-4xl py-2">
                 <svg
                   viewBox="0 0 920 340"
                   fill="none"
                   role="img"
-                  aria-label="Isometric electrical engineering textbook blueprint diagram"
-                  className="w-full h-auto text-foreground"
+                  aria-label="Animated isometric electrical engineering textbook blueprint diagram"
+                  className="w-full h-auto text-foreground overflow-visible"
                 >
-                  {/* Baseline & drafting guides */}
-                  <line x1="20" y1="290" x2="900" y2="290" stroke="currentColor" strokeOpacity="0.25" strokeDasharray="4 4" />
-                  <line x1="460" y1="20" x2="460" y2="320" stroke="currentColor" strokeOpacity="0.16" strokeDasharray="4 6" />
-                  <line x1="20" y1="150" x2="900" y2="150" stroke="currentColor" strokeOpacity="0.12" />
+                  {/* Precision Drafting Guides */}
+                  <line x1="30" y1="276" x2="890" y2="276" stroke="currentColor" strokeOpacity="0.24" strokeDasharray="4 4" />
+                  <line x1="460" y1="16" x2="460" y2="326" stroke="currentColor" strokeOpacity="0.16" strokeDasharray="4 6" />
+                  <line x1="30" y1="150" x2="890" y2="150" stroke="currentColor" strokeOpacity="0.12" />
 
-                  {/* Isometric Book Stack Left (Dubey + Krishnan) */}
-                  <g opacity="0.9">
-                    <polygon points="160,115 265,75 370,115 265,155" stroke="currentColor" strokeWidth="1.2" fill="none" />
-                    <polyline points="160,115 160,152 265,192 370,152 370,115" stroke="currentColor" strokeWidth="1.2" />
-                    <line x1="265" y1="155" x2="265" y2="192" stroke="currentColor" strokeWidth="1.2" />
-
-                    <polygon points="160,170 265,130 370,170 265,210" stroke="currentColor" strokeWidth="1.1" fill="none" strokeDasharray="3 3" />
-                    <polyline points="160,170 160,210 265,250 370,210 370,170" stroke="currentColor" strokeWidth="1.2" />
-                    <line x1="265" y1="210" x2="265" y2="250" stroke="currentColor" strokeWidth="1.2" />
+                  {/* Isometric Book Stack Left (Exploded Assembly — Dubey + Krishnan, grounded near baseline) */}
+                  <g className="cad-float-bottom" opacity="0.92">
+                    <polygon points="160,180 265,140 370,180 265,220" stroke="currentColor" strokeWidth="1.1" fill="none" strokeDasharray="3 3" />
+                    <polyline points="160,180 160,220 265,260 370,220 370,180" stroke="currentColor" strokeWidth="1.2" />
+                    <line x1="265" y1="220" x2="265" y2="260" stroke="currentColor" strokeWidth="1.2" />
                   </g>
 
-                  {/* Center Isometric Motor / Transformer Core */}
+                  <g className="cad-float-top" opacity="0.96">
+                    <polygon points="160,124 265,84 370,124 265,164" stroke="currentColor" strokeWidth="1.2" fill="var(--heron-paper)" fillOpacity="0.55" />
+                    <polyline points="160,124 160,162 265,202 370,162 370,124" stroke="currentColor" strokeWidth="1.2" />
+                    <line x1="265" y1="164" x2="265" y2="202" stroke="currentColor" strokeWidth="1.2" />
+                    <rect x="262" y="121" width="6" height="6" fill="#fa3600" />
+                  </g>
+
+                  {/* Center Rotating Motor / Transformer Core (dead-center at 460, 150) */}
                   <g>
                     <circle cx="460" cy="150" r="64" stroke="currentColor" strokeWidth="1.3" />
-                    <circle cx="460" cy="150" r="46" stroke="currentColor" strokeWidth="1" strokeDasharray="4 3" />
-                    <circle cx="460" cy="150" r="18" stroke="#fa3600" strokeWidth="1.8" />
-                    <line x1="370" y1="150" x2="396" y2="150" stroke="#fa3600" strokeWidth="1.4" />
-                    <line x1="524" y1="150" x2="555" y2="150" stroke="#fa3600" strokeWidth="1.4" />
-                    {/* Winding ticks */}
-                    <path d="M430 110 L490 110 M430 190 L490 190" stroke="currentColor" strokeWidth="1.2" />
-                    <rect x="444" y="218" width="32" height="58" stroke="currentColor" strokeWidth="1.1" />
-                    <line x1="418" y1="276" x2="502" y2="276" stroke="currentColor" strokeWidth="1.3" />
+                    <circle cx="460" cy="150" r="22" stroke="#fa3600" strokeWidth="1.2" className="cad-flux-pulse" />
+
+                    {/* Rotating dashed stator/rotor ring */}
+                    <g className="cad-spin-cw">
+                      <circle cx="460" cy="150" r="48" stroke="currentColor" strokeWidth="1.1" strokeDasharray="6 4" />
+                      <line x1="460" y1="98" x2="460" y2="108" stroke="currentColor" strokeWidth="1.4" />
+                      <line x1="460" y1="192" x2="460" y2="202" stroke="currentColor" strokeWidth="1.4" />
+                      <line x1="408" y1="150" x2="418" y2="150" stroke="currentColor" strokeWidth="1.4" />
+                      <line x1="502" y1="150" x2="512" y2="150" stroke="currentColor" strokeWidth="1.4" />
+                    </g>
+
+                    {/* Counter-rotating inner rotor shaft */}
+                    <g className="cad-spin-ccw">
+                      <circle cx="460" cy="150" r="19" stroke="#fa3600" strokeWidth="1.8" />
+                      <line x1="460" y1="131" x2="460" y2="139" stroke="#fa3600" strokeWidth="1.6" />
+                      <line x1="460" y1="161" x2="460" y2="169" stroke="#fa3600" strokeWidth="1.6" />
+                      <line x1="441" y1="150" x2="449" y2="150" stroke="#fa3600" strokeWidth="1.6" />
+                      <line x1="471" y1="150" x2="479" y2="150" stroke="#fa3600" strokeWidth="1.6" />
+                    </g>
+                    <circle cx="460" cy="150" r="3.5" fill="#fa3600" />
+
+                    {/* Horizontal signal bus wires stopping cleanly at housing edges */}
+                    <line x1="370" y1="150" x2="396" y2="150" stroke="#fa3600" strokeWidth="1.3" strokeDasharray="4 3" className="cad-dash-flow" />
+                    <line x1="524" y1="150" x2="555" y2="150" stroke="#fa3600" strokeWidth="1.3" strokeDasharray="4 3" className="cad-dash-flow" />
+
+                    {/* Centered moving signal packets strictly along outer bus wires */}
+                    <rect x="-2.5" y="-2.5" width="5" height="5" fill="#fa3600">
+                      <animateMotion dur="1.6s" repeatCount="indefinite" path="M 370 150 L 396 150" />
+                    </rect>
+                    <rect x="-2.5" y="-2.5" width="5" height="5" fill="#fa3600">
+                      <animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M 524 150 L 555 150" />
+                    </rect>
+
+                    {/* Winding bars & grounded pedestal resting squarely on y=276 */}
+                    <path d="M430 110 L490 110 M430 190 L490 190" stroke="currentColor" strokeWidth="1.1" strokeOpacity="0.55" />
+                    <rect x="444" y="214" width="32" height="62" stroke="currentColor" strokeWidth="1.1" />
+                    <line x1="418" y1="276" x2="502" y2="276" stroke="currentColor" strokeWidth="1.4" />
                   </g>
 
-                  {/* Right Isometric Network Topology Tower */}
-                  <g opacity="0.9">
-                    <polygon points="555,95 660,55 765,95 660,135" stroke="currentColor" strokeWidth="1.2" />
-                    <polyline points="555,95 555,240 660,280 765,240 765,95" stroke="currentColor" strokeWidth="1.2" />
-                    <line x1="660" y1="135" x2="660" y2="280" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
-                    {/* Internal layers */}
-                    <polyline points="555,145 660,185 765,145" stroke="currentColor" strokeWidth="0.9" />
-                    <polyline points="555,192 660,232 765,192" stroke="currentColor" strokeWidth="0.9" />
+                  {/* Right Isometric Network Topology Tower (bottom peak grounded on y=276) */}
+                  <g opacity="0.94">
+                    {/* Subtle translucent vermilion pulse highlights */}
+                    <polygon points="555,91 660,131 765,91 660,51" fill="#fa3600" className="cad-layer-1" />
+                    <polygon points="555,141 660,181 765,141 765,188 660,228 555,188" fill="#fa3600" className="cad-layer-2" />
+                    <polygon points="555,188 660,228 765,188 765,236 660,276 555,236" fill="#fa3600" className="cad-layer-3" />
+
+                    {/* Crisp outer wireframe edges on top of fills */}
+                    <polygon points="555,91 660,51 765,91 660,131" stroke="currentColor" strokeWidth="1.2" />
+                    <polyline points="555,91 555,236 660,276 765,236 765,91" stroke="currentColor" strokeWidth="1.2" />
+                    <line x1="660" y1="131" x2="660" y2="276" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
+                    <polyline points="555,141 660,181 765,141" stroke="currentColor" strokeWidth="1" />
+                    <polyline points="555,188 660,228 765,188" stroke="currentColor" strokeWidth="1" />
+
+                    {/* Vertical packet centered strictly on the central spine x=660 */}
+                    <rect x="-2.5" y="-2.5" width="5" height="5" fill="#fa3600">
+                      <animateMotion dur="3.6s" repeatCount="indefinite" path="M 660 131 L 660 274 L 660 131" />
+                    </rect>
                   </g>
 
-                  {/* Orange signal connector lines */}
-                  <line x1="265" y1="115" x2="265" y2="48" stroke="#fa3600" strokeWidth="1.2" />
-                  <rect x="261" y="42" width="8" height="8" fill="#fa3600" />
-                  <rect x="275" y="34" width="86" height="20" fill="#282828" />
-                  <text x="318" y="48" textAnchor="middle" fill="#ffffff" fontSize="10" fontFamily="Geist Mono, monospace">
-                    PC-EE 701
-                  </text>
+                  {/* Top Callouts — Shared Horizontal Datum (center y=40, pins at exact stem top) */}
+                  <g>
+                    <line x1="265" y1="121" x2="265" y2="44" stroke="#fa3600" strokeWidth="1.2" strokeDasharray="4 2" className="cad-dash-flow" />
+                    <rect x="261" y="36" width="8" height="8" fill="#fa3600" className="cad-pin-ping" />
+                    <rect x="261" y="36" width="8" height="8" fill="#fa3600" />
+                    <rect x="277" y="29" width="84" height="22" fill="#282828" />
+                    <text
+                      x="319"
+                      y="40"
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fill="#ffffff"
+                      fontSize="10"
+                      fontWeight="500"
+                      fontFamily="Geist Mono, monospace"
+                    >
+                      PC-EE 701
+                    </text>
+                  </g>
 
-                  <line x1="660" y1="95" x2="660" y2="42" stroke="#fa3600" strokeWidth="1.2" />
-                  <rect x="656" y="36" width="8" height="8" fill="#fa3600" />
-                  <rect x="670" y="28" width="94" height="20" fill="#282828" />
-                  <text x="717" y="42" textAnchor="middle" fill="#ffffff" fontSize="10" fontFamily="Geist Mono, monospace">
-                    OE-EE 702C
-                  </text>
+                  <g>
+                    <line x1="660" y1="91" x2="660" y2="44" stroke="#fa3600" strokeWidth="1.2" strokeDasharray="4 2" className="cad-dash-flow" />
+                    <rect x="656" y="36" width="8" height="8" fill="#fa3600" className="cad-pin-ping" style={{ animationDelay: "0.7s" }} />
+                    <rect x="656" y="36" width="8" height="8" fill="#fa3600" />
+                    <rect x="672" y="29" width="92" height="22" fill="#282828" />
+                    <text
+                      x="718"
+                      y="40"
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fill="#ffffff"
+                      fontSize="10"
+                      fontWeight="500"
+                      fontFamily="Geist Mono, monospace"
+                    >
+                      OE-EE 702C
+                    </text>
+                  </g>
 
-                  <line x1="460" y1="214" x2="532" y2="258" stroke="#fa3600" strokeWidth="1.1" strokeDasharray="2 2" />
-                  <rect x="528" y="254" width="8" height="8" fill="#fa3600" />
-                  <rect x="440" y="294" width="118" height="20" fill="#fa3600" />
-                  <text x="499" y="308" textAnchor="middle" fill="#ffffff" fontSize="10" fontFamily="Geist Mono, monospace">
-                    4,760+ ENTRIES
-                  </text>
+                  {/* Bottom Centered Callout (mathematically aligned on x=460 centerline) */}
+                  <g>
+                    <line x1="460" y1="276" x2="460" y2="294" stroke="#fa3600" strokeWidth="1.2" strokeDasharray="3 3" className="cad-dash-flow" />
+                    <rect x="456" y="272" width="8" height="8" fill="#fa3600" className="cad-pin-ping" style={{ animationDelay: "1.4s" }} />
+                    <rect x="456" y="272" width="8" height="8" fill="#fa3600" />
+                    <rect x="398" y="294" width="124" height="22" fill="#fa3600" />
+                    <text
+                      x="460"
+                      y="305"
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fill="#ffffff"
+                      fontSize="10"
+                      fontWeight="500"
+                      fontFamily="Geist Mono, monospace"
+                    >
+                      4,760+ ENTRIES
+                    </text>
+                  </g>
                 </svg>
               </div>
             </div>

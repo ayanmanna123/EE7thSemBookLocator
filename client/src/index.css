@@ -236,3 +236,126 @@
 .heron-marquee-track:hover {
   animation-play-state: paused;
 }
+
+/* =====================================================================
+ * Hero CAD Schematic Animations (60fps GPU-composited)
+ * ===================================================================== */
+@keyframes heron-spin-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes heron-spin-ccw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes heron-float-top {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes heron-float-bottom {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(4px); }
+}
+
+@keyframes heron-flux-pulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes heron-pin-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes heron-dash-flow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes heron-layer-pulse {
+  0%, 100% { opacity: 0; }
+  25% { opacity: 0.22; }
+  55% { opacity: 0; }
+}
+
+.cad-spin-cw {
+  transform-box: view-box;
+  transform-origin: 460px 150px;
+  animation: heron-spin-cw 18s linear infinite;
+}
+
+.cad-spin-ccw {
+  transform-box: view-box;
+  transform-origin: 460px 150px;
+  animation: heron-spin-ccw 9s linear infinite;
+}
+
+.cad-flux-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heron-flux-pulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.cad-pin-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heron-pin-ping 2.2s ease-out infinite;
+}
+
+.cad-float-top {
+  animation: heron-float-top 4.6s ease-in-out infinite;
+}
+
+.cad-float-bottom {
+  animation: heron-float-bottom 4.6s ease-in-out infinite;
+}
+
+.cad-dash-flow {
+  animation: heron-dash-flow 1.4s linear infinite;
+}
+
+.cad-layer-1 {
+  animation: heron-layer-pulse 3.6s ease-in-out infinite;
+}
+
+.cad-layer-2 {
+  animation: heron-layer-pulse 3.6s ease-in-out 1.2s infinite;
+}
+
+.cad-layer-3 {
+  animation: heron-layer-pulse 3.6s ease-in-out 2.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cad-spin-cw,
+  .cad-spin-ccw,
+  .cad-flux-pulse,
+  .cad-pin-ping,
+  .cad-float-top,
+  .cad-float-bottom,
+  .cad-dash-flow,
+  .cad-layer-1,
+  .cad-layer-2,
+  .cad-layer-3 {
+    animation: none;
+  }
+}
