@@ -11,6 +11,63 @@ import {
 const DRIVE_FOLDER_URL =
   "https://drive.google.com/drive/folders/1ApnKlqsl3BZAQWBDxSyY1B_kBVve6FLv?usp=sharing";
 
+const POM_NOTES_FOLDER_URL =
+  "https://drive.google.com/drive/folders/1Pgc4H_ftuAUVIgYFO5ap5_50aJKwnl2X?usp=sharing";
+
+const POM_NOTES = [
+  {
+    id: "pom-unit-1",
+    unit: "UNIT 01",
+    title: "Concept & Approaches",
+    code: "HM-EE 701",
+    palette: ["#fbcfe8", "#f9a8d4", "#f472b6", "#fce7f3"],
+    files: [
+      { label: "Unit 1 Notes", fileId: "1L4I05meMxy6cOpQfAvSonS3kh9Czg3u_" },
+    ],
+  },
+  {
+    id: "pom-unit-2",
+    unit: "UNIT 02",
+    title: "Planning & Decision Making",
+    code: "HM-EE 701",
+    palette: ["#f9a8d4", "#fda4af", "#e879a9", "#ffe4e6"],
+    files: [
+      { label: "Unit 2 Notes", fileId: "1PaTnEHLuISPGhawY1k04ajLy4F9FxiT-" },
+    ],
+  },
+  {
+    id: "pom-unit-3",
+    unit: "UNIT 03",
+    title: "Organization Design & Structure",
+    code: "HM-EE 701",
+    palette: ["#f5a6d3", "#c084fc", "#f4d1dc", "#e879f9"],
+    files: [
+      { label: "Unit 3 Notes", fileId: "16FBBHZXH77E8lJP2EggcZYkYcJLKgQOp" },
+    ],
+  },
+  {
+    id: "pom-unit-4",
+    unit: "UNIT 04",
+    title: "Directing & Leadership",
+    code: "HM-EE 701",
+    palette: ["#f472b6", "#fb7185", "#d946ef", "#fecdd3"],
+    files: [
+      { label: "PART A • NOTES", fileId: "1y3ZmGqJs3jVoskqPzbRI_7hwfejP082m" },
+      { label: "PART B • LEADERSHIP THEORIES", fileId: "1VUj-s9kICNFi_CpB8iPv8-7lWvbAUCvL" },
+    ],
+  },
+  {
+    id: "pom-unit-5",
+    unit: "UNIT 05",
+    title: "Customer, Ops & Tech Mgmt",
+    code: "HM-EE 701",
+    palette: ["#e879a9", "#d8a4c8", "#be185d", "#fce7f3"],
+    files: [
+      { label: "Unit 5 Notes", fileId: "1fx1IvsnriPE2U2rnPHVDPwzNqDQPccNW" },
+    ],
+  },
+];
+
 const STUDY_MATERIALS = [
   {
     id: "syllabus-sem7",
@@ -302,6 +359,119 @@ function OrganizerCard({ item, indexLabel }) {
   );
 }
 
+function PomNoteCard({ note, indexLabel }) {
+  const isMultiPart = note.files.length > 1;
+  const primaryFile = note.files[0];
+
+  return (
+    <article className="group relative flex flex-col justify-between border border-border bg-card hover:border-foreground transition-colors overflow-hidden">
+      {/* Hover Corner Crosshairs */}
+      <span aria-hidden="true" className="pointer-events-none absolute top-1.5 left-1.5 z-20 font-mono text-[11px] leading-none text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow">+</span>
+      <span aria-hidden="true" className="pointer-events-none absolute top-1.5 right-1.5 z-20 font-mono text-[11px] leading-none text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow">+</span>
+
+      {/* Top clickable area opens primary PDF */}
+      <a
+        href={getDriveViewUrl(primaryFile.fileId)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${note.unit} ${note.title} PDF in Chrome`}
+        className="flex-1 flex flex-col outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      >
+        {/* Sharp Low-Poly Geometric Header Band */}
+        <div className="relative h-24 w-full overflow-hidden border-b border-border">
+          <LowPolyPattern
+            seed={note.id}
+            palette={note.palette}
+            cols={6}
+            rows={3}
+            className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:scale-105"
+          />
+          <div className="relative z-10 flex h-full flex-col justify-between p-3">
+            <div className="flex items-start justify-between gap-2">
+              <span className="flex size-8 shrink-0 items-center justify-center border border-foreground/20 bg-white/90 text-[#ec4899]">
+                <FileText className="size-4" />
+              </span>
+              <span className="border border-foreground/20 bg-white/90 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-900">
+                {isMultiPart ? "2 PARTS" : "1 PDF"}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between gap-2">
+              <span className="bg-foreground/90 text-background px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider">
+                {note.code}
+              </span>
+              <span className="bg-white/85 text-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold">
+                {indexLabel}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Text Content */}
+        <div className="p-3.5 space-y-1">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-brand">
+            {note.unit}
+          </div>
+          <h4 className="font-heading text-base font-bold uppercase tracking-[-0.02em] leading-snug text-foreground group-hover:text-brand transition-colors">
+            {note.title}
+          </h4>
+        </div>
+      </a>
+
+      {/* Action Footer: Single PDF or Combined Unit 4 (2 Parts inside one card) */}
+      {isMultiPart ? (
+        <div className="border-t border-border divide-y divide-dashed divide-border bg-background/60">
+          {note.files.map((f) => (
+            <div key={f.fileId} className="flex items-stretch">
+              <a
+                href={getDriveViewUrl(f.fileId)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/open flex-1 flex items-center justify-between gap-2 px-3.5 py-2 font-mono text-[10px] font-medium uppercase tracking-wider text-foreground heron-btn-fill min-w-0"
+              >
+                <span className="truncate">{f.label}</span>
+                <ArrowRight className="size-3 shrink-0 transition-transform group-hover/open:translate-x-0.5" />
+              </a>
+              <a
+                href={getDriveDownloadUrl(f.fileId)}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`Download ${note.unit} ${f.label}`}
+                aria-label={`Download ${note.unit} ${f.label}`}
+                className="flex w-10 shrink-0 items-center justify-center border-l border-dashed border-border text-foreground hover:bg-brand hover:text-white hover:border-brand transition-colors"
+              >
+                <Download className="size-3" />
+              </a>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="flex items-stretch border-t border-border bg-background/60">
+          <a
+            href={getDriveViewUrl(primaryFile.fileId)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/open flex-1 flex items-center justify-between px-3.5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-wider text-foreground heron-btn-fill"
+          >
+            <span>OPEN PDF</span>
+            <ArrowRight className="size-3.5 transition-transform group-hover/open:translate-x-0.5" />
+          </a>
+          <a
+            href={getDriveDownloadUrl(primaryFile.fileId)}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`Download ${note.unit} ${note.title}`}
+            aria-label={`Download ${note.unit} ${note.title} PDF`}
+            className="flex w-11 shrink-0 items-center justify-center border-l border-dashed border-border text-foreground hover:bg-brand hover:text-white hover:border-brand transition-colors"
+          >
+            <Download className="size-3.5" />
+          </a>
+        </div>
+      )}
+    </article>
+  );
+}
+
 function PyqSubjectCard({ sub, indexLabel }) {
   return (
     <article className="relative overflow-hidden border border-border bg-card">
@@ -528,11 +698,46 @@ export function StudyMaterialView() {
         {/* Serial Subject Cards (5 Main First, Other Subjects Below) */}
         <div className="space-y-4">
           {visibleMainPyqs.map((sub, idx) => (
-            <PyqSubjectCard
-              key={sub.id}
-              sub={sub}
-              indexLabel={`[${String(idx + 1).padStart(2, "0")}]`}
-            />
+            <div key={sub.id} className="space-y-4">
+              <PyqSubjectCard
+                sub={sub}
+                indexLabel={`[${String(idx + 1).padStart(2, "0")}]`}
+              />
+
+              {/* Principle of Management Notes (Unit 1–5, Unit 4 combined into 1 card) */}
+              {sub.id === "principal-of-management" && (
+                <div className="border border-border bg-background/60 p-4 sm:p-5 space-y-4">
+                  <div className="flex items-center gap-3 pb-2 border-b border-dashed border-border">
+                    <span className="bg-brand text-white px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider shrink-0">
+                      NOTES
+                    </span>
+                    <h4 className="font-mono text-[11px] sm:text-xs font-medium uppercase tracking-widest text-foreground shrink-0">
+                      PRINCIPLE OF MANAGEMENT NOTES ({POM_NOTES.length} UNITS)
+                    </h4>
+                    <div className="flex-1 h-px border-t border-dashed border-border" />
+                    <a
+                      href={POM_NOTES_FOLDER_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-brand hover:underline shrink-0"
+                    >
+                      <span>NOTES FOLDER</span>
+                      <ExternalLink className="size-3 shrink-0" />
+                    </a>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {POM_NOTES.map((note, nIdx) => (
+                      <PomNoteCard
+                        key={note.id}
+                        note={note}
+                        indexLabel={`[${String(nIdx + 1).padStart(2, "0")}]`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           ))}
 
           {visibleOtherPyqs.length > 0 && (

@@ -204,43 +204,57 @@ export function App() {
         )}
 
         {activeTab !== "home" && activeTab !== "materials" && loading && (
-          <div className="py-24 flex flex-col items-center justify-center text-center space-y-4">
-            <div className="relative">
-              <div className="size-20 rounded-2xl bg-white p-2.5 shadow-xl shadow-sky-500/20 border border-border flex items-center justify-center overflow-hidden">
-                <img
-                  src="/logo.svg"
-                  alt="EE Book Locator Logo"
-                  width="80"
-                  height="80"
-                  className="size-full object-contain animate-pulse"
+          <div className="py-24 flex flex-col items-center justify-center text-center space-y-5">
+            <div className="size-16 border border-border bg-card p-3 flex items-center justify-center">
+              <svg
+                viewBox="0 0 36 36"
+                fill="none"
+                aria-label="EE7 Atlas Logo"
+                className="size-full text-foreground animate-pulse"
+              >
+                <polygon
+                  points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
                 />
-              </div>
-              <div className="absolute -inset-1 rounded-2xl border-2 border-sky-400/40 animate-ping" />
+                <polyline
+                  points="5,10.5 18,18 31,10.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+                <line x1="18" y1="18" x2="18" y2="33" stroke="currentColor" strokeWidth="1.5" />
+                <polygon
+                  points="18,10 25,14 25,22 18,26 11,22 11,14"
+                  stroke="#fa3600"
+                  strokeWidth="1.4"
+                  strokeDasharray="2 2"
+                />
+              </svg>
             </div>
-            <div className="space-y-1">
-              <h2 className="text-lg font-extrabold text-foreground">
+            <div className="space-y-1.5">
+              <h2 className="font-heading text-lg font-bold uppercase tracking-[-0.02em] text-foreground">
                 Loading {activeSubject.name}...
               </h2>
-              <p className="text-xs text-muted-foreground">
-                Indexing Table of Contents, Chapters, and 4,700+ topics
+              <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                Indexing Table of Contents, Chapters &amp; Topics
               </p>
             </div>
           </div>
         )}
 
         {activeTab !== "home" && activeTab !== "materials" && error && !loading && (
-          <div className="max-w-md mx-auto my-16 rounded-2xl border border-destructive/30 bg-destructive/10 p-6 text-center space-y-3">
-            <AlertCircle className="size-8 text-destructive mx-auto" />
-            <h2 className="text-base font-bold text-foreground">
+          <div className="max-w-md mx-auto my-16 border border-brand bg-brand/5 p-6 text-center space-y-4">
+            <AlertCircle className="size-7 text-brand mx-auto" />
+            <h2 className="font-heading text-base font-bold uppercase tracking-[-0.015em] text-foreground">
               Failed to load subject data
             </h2>
             <p className="text-xs text-muted-foreground">{error}</p>
             <button
               onClick={() => window.location.reload()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-destructive px-3.5 py-1.5 text-xs font-bold text-white hover:opacity-90 transition-opacity cursor-pointer"
+              className="inline-flex items-center gap-2 border border-brand bg-brand px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-wider text-white hover:bg-[#d92f00] transition-colors cursor-pointer"
             >
               <RefreshCw className="size-3.5" />
-              <span>Retry</span>
+              <span>RETRY</span>
             </button>
           </div>
         )}
